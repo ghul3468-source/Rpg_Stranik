@@ -1,0 +1,13 @@
+@import url("shared/variables.css");
+@import url("shared/base.css");
+@import url("shared/components.css");
+@import url("pages/auth/auth.css");
+@import url("pages/main/main.css");
+@import url("pages/craft/craft.css");
+@import url("pages/inventory/inventory.css");
+@import url("pages/profile/profile.css");
+@import url("pages/settings/settings.css");
+@import url("pages/support/support.css");
+@import url("pages/mail/mail.css");
+@import url("pages/barracks/barracks.css");
+@import url("pages/admin/admin.css");
