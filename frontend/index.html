@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>
+window.addEventListener('error', function(ev) {
+    var msg = (ev && ev.message ? ev.message : 'JS Error') + ' [' + (ev && ev.filename ? ev.filename.split('/').pop() : '') + ':' + (ev && ev.lineno || '') + ']';
+    window.addEventListener('DOMContentLoaded', function() {
+        var b = document.getElementById('global-js-err');
+        if (!b && document.body) {
+            b = document.createElement('div');
+            b.id = 'global-js-err';
+            b.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#b91c1c;color:#fff;padding:6px 10px;font-size:11px;z-index:99999;text-align:center;';
+            document.body.appendChild(b);
+        }
+        if (b) b.textContent = 'JS: ' + msg;
+    });
+});
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ЯДРО</title>
+    <link rel="stylesheet" href="app.css?v=1797840943">
+    <link rel="stylesheet" href="pages/profile/status.css?v=1797840943">
+    <script src="js/game/alpine_profile.js?v=1797840943"></script>
+
+
+
+<style id="dark-white-core-fix">
+body.dark .core-sphere,
+body.dark .core-graphic,
+.dark .core-sphere,
+.dark .core-graphic {
+    background: radial-gradient(circle at 32% 30%, #bfdbfe 0%, #60a5fa 24%, #2563eb 52%, #172554 80%, #09132e 100%) !important;
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.7), 0 14px 34px rgba(37, 99, 235, 0.35), inset 0 0 22px rgba(191, 219, 254, 0.35) !important;
+}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <h2 id="side-username">Странник</h2>
+            <p>Уровень <span id="side-level">1</span> · <span id="side-role">player</span></p>
+        </div>
+        <ul class="menu-list">
+            <li id="menu-admin-btn" style="display:none;color:var(--accent);font-weight:700;" onclick="openAdmin()">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Центр управления
+                </span>
+            </li>
+            <li onclick="openMail()">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    Почта
+                </span>
+                <span id="menu-dot" style="display:none;min-width:20px;height:20px;padding:0 6px;background:var(--accent);color:#fff;border-radius:10px;font-size:11px;font-weight:700;align-items:center;justify-content:center;">0</span>
+            </li>
+            
+            <li onclick="openSupport()">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    Поддержка
+                </span>
+            </li>
+            <li onclick="openSettings()">
+                <span style="display:flex;align-items:center;gap:10px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Настройки
+                </span>
+            </li>
+        </ul>
+        <button class="btn-main logout-btn" onclick="logout()">Выйти</button>
+    </div>
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+    <header class="header" id="game-header" style="display:none;">
+        <div class="header-left">
+            <div class="menu-btn" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+                <div class="badge-dot" id="mail-badge-count" style="display:none;"></div>
+            </div>
+            <div class="user-info"><h2 class="u-name">Странник</h2><p id="header-sub">Уровень 1</p></div>
+        </div>
+        <div id="pc-nav-slot" class="pc-nav-slot"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <div class="coins">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 18 3 22 9 12 22 2 9"></polygon></svg>
+                <span class="main-gems">0</span>
+            </div>
+            <div class="coins">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v12M9 9h6M9 15h6"></path></svg>
+                <span class="main-coins">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="screen-stack">
+
+        <section id="screen-register" class="screen active">
+            <div class="auth-inner">
+                <div class="logo-container">
+                    <div class="logo-placeholder"><div class="core-sphere"></div></div>
+                    <h1>ЯДРО</h1><p>Твоя сила начинается внутри</p>
+                </div>
+                <div class="auth-title">Добро Пожаловать</div>
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input type="text" id="reg-login" placeholder="Логин (2-24)">
+                </div>
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input type="password" id="reg-pass" placeholder="Пароль (от 4)">
+                </div>
+                <div class="checkbox-group"><input type="checkbox" id="agree1"><label for="agree1">Согласие на обработку данных</label></div>
+                <div class="checkbox-group"><input type="checkbox" id="agree2"><label for="agree2">Согласие на передачу данных</label></div>
+                <div id="reg-error" class="err-msg"></div>
+                <button class="btn-main" id="btn-register" onclick="doRegister()" disabled>Зарегистрировать</button>
+                <div class="bottom-link" style="margin-top:15px;">Уже есть? <span class="text-link" onclick="switchScreen('screen-login')">Войти</span></div>
+            </div>
+        </section>
+
+        <section id="screen-login" class="screen">
+            <div class="auth-inner">
+                <div class="logo-container">
+                    <div class="logo-placeholder"><div class="core-sphere"></div></div>
+                    <h1>ЯДРО</h1><p>Твоя сила начинается внутри</p>
+                </div>
+                <div class="auth-title">С Возвращением</div>
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input type="text" id="login-user" placeholder="Логин">
+                </div>
+                <div class="input-group">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input type="password" id="login-pass" placeholder="Пароль">
+                </div>
+                <div id="login-error" class="err-msg"></div>
+                <button class="btn-main" onclick="doLogin()">Войти</button>
+                <div class="bottom-link" style="margin-top:15px;">Впервые? <span class="text-link" onclick="switchScreen('screen-register')">Создать аккаунт</span></div>
+            </div>
+        </section>
+
+        <section id="screen-main" class="screen game-screen">
+            <div class="main-content">
+                <div class="stats-block">
+                    <div class="stat-row">
+                        <div class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>Энергия</div>
+                        <span id="main-energy">50 / 50</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" id="main-energy-fill"></div></div>
+                    <div class="stat-row" style="margin-top:5px;">
+                        <div class="stat-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><span id="main-lvl-title">Уровень 1</span></div>
+                        <span id="main-xp">0 / 150 XP</span>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" id="main-xp-fill"></div></div>
+                    <div id="main-regen-timer" style="font-size:11px;color:var(--text-muted);margin-top:4px;"></div>
+                </div>
+                <div class="core-container" onclick="clickCore(event)"><div class="core-graphic"></div></div>
+                
+                <div class="action-cards-row">
+                    <div class="shop-card" onclick="openMapScreen()">
+                        <div class="shop-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg></div>
+                        <div class="shop-info"><p>Карта</p><p>Экспедиции</p></div>
+                    </div>
+                    <div class="shop-card" onclick="openLabScreen()"><div class="shop-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"></path><path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"></path></svg></div><div class="shop-info"><p>Лаборатория</p><p id="lab-card-sub">С 5 уровня</p></div></div>
+                </div>
+                <div id="garden-widget" style="width:100%;"></div>
+            </div>
+        </section>
+
+        <section id="screen-craft" class="screen game-screen">
+            <div class="main-content">
+                <h2 style="font-size:22px;margin-bottom:14px;width:100%;">Мастерская</h2>
+                <div class="tabs">
+                    <div class="tab active" onclick="switchCraftTab('craft',this)">Крафт</div>
+                    <div class="tab" onclick="switchCraftTab('forge',this)">Ковка</div>
+                </div>
+                <div id="tab-craft" class="tab-content active"></div>
+                <div id="tab-forge" class="tab-content"></div>
+            </div>
+        </section>
+
+        <section id="screen-map" class="screen game-screen">
+            <div class="main-content">
+                <div style="display:flex;align-items:center;gap:12px;width:100%;margin-bottom:16px;">
+                    <div class="back-btn" onclick="goToMain()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></div>
+                    <h2 style="font-size:22px;">Карта локаций</h2>
+                </div>
+                <div id="map-locations-list" style="width:100%;"></div>
+            </div>
+        </section>
+
+        <section id="screen-alchemy" class="screen game-screen"><div class="main-content">
+    <div style="display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;">
+        <div class="back-btn" onclick="goToMain()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></div>
+        <h2 style="font-size:22px;">Зельеварня</h2>
+    </div>
+    <div id="alchemy-screen-body" style="width:100%;"></div></div></section>
+
+        <section id="screen-lab" class="screen game-screen"><div class="main-content"><div style="display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;"><div class="back-btn" onclick="goToMain()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></div><h2 style="font-size:22px;">Лаборатория</h2></div><div id="lab-screen-body" style="width:100%;" style="width:100%;"></div></div></section>
+
+        <section id="screen-mail" class="screen game-screen">
+            <div class="main-content">
+                <h2 style="font-size:22px;margin-bottom:14px;width:100%;">Почтовый ящик</h2>
+                <div id="mail-list" style="width:100%;display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+        </section>
+
+        <section id="screen-inventory" class="screen game-screen">
+            <div class="main-content">
+                <div style="display:flex;justify-content:space-between;width:100%;align-items:center;margin-bottom:15px;">
+                    <h2 style="font-size:22px;">Инвентарь</h2>
+                    
+                </div>
+                <div id="inventory-slots" style="display:flex; flex-direction:column; gap:10px;"></div>
+                <p class="hint-text" id="inventory-empty">Материалы появятся после прогулки или покупки</p>
+            </div>
+        </section>
+
+        <section id="screen-quests" class="screen game-screen">
+            <div class="main-content">
+                <h2 style="font-size:22px;margin-bottom:6px;width:100%;">Квесты</h2>
+                <p id="daily-quest-timer" style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:12px;width:100%;">Ежедневные задания обновятся через: --:--:--</p>
+                <div id="quests-main-tabs" class="tabs" style="margin-bottom:12px;width:100%;">
+                    <div class="tab active" id="qtab-guild" onclick="switchQuestsMainTab('guild', this)">Квесты Гильдии</div>
+                    <div class="tab" id="qtab-npc" onclick="switchQuestsMainTab('npc', this)">Квесты от NPC</div>
+                </div>
+                <div id="quests-counters-row" style="display:flex;gap:10px;margin-bottom:15px;width:100%;">
+                    <span style="font-size:12px;color:var(--text-muted);">Активных: <b id="quest-active-count" style="color:var(--accent);">0</b></span>
+                    <span style="font-size:12px;color:var(--text-muted);">Готово: <b id="quest-done-count" style="color:var(--accent);">0</b></span>
+                </div>
+                <div id="quests-list" style="width:100%;"></div>
+            </div>
+        </section>
+
+        <section id="screen-profile" x-data="profileComponent" class="screen game-screen">
+    <div class="main-content">
+        <div class="sl-status-window">
+            <div class="sl-sys-top">
+                <span class="sl-sys-tag">[ СИСТЕМА · ОКНО СТАТУСА ]</span>
+                <span class="sl-rank-pill" id="prof-rank-pill">РАНГ E</span>
+            </div>
+            <div class="sl-hero-row">
+                <div class="sl-rank-emblem" id="prof-rank-emblem">E</div>
+                <div class="sl-hero-info">
+                    <div class="sl-hunter-name" id="prof-hunter-name">Охотник</div>
+                    <div class="sl-hunter-title" id="prof-hunter-title">Титул: Пробуждённый</div>
+                </div>
+            </div>
+            <div class="sl-xp-wrap">
+                <div class="sl-xp-meta">
+                    <span id="prof-level">Уровень 1 · 0 / 150 XP</span>
+                    <span id="prof-xp-pct">0%</span>
+                </div>
+                <div class="sl-xp-bar"><div class="sl-xp-fill" id="prof-xp-fill"></div></div>
+            </div>
+        </div>
+
+        <div class="sl-tabs">
+            <button type="button" class="sl-tab-btn active" id="sl-tab-skills" onclick="switchProfileTab('skills')">Параметры</button>
+            <button type="button" class="sl-tab-btn" id="sl-tab-stats" onclick="switchProfileTab('stats')">Статистика</button>
+            <button type="button" class="sl-tab-btn" id="sl-tab-ach" onclick="switchProfileTab('ach')">Ачивки</button>
+        </div>
+
+        <div id="sl-panel-skills" class="sl-subpanel">
+            <div class="sl-points-banner" id="sl-points-banner">
+                <div>
+                    <div style="font-size:10px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase;">Распределение</div>
+                    <div style="font-size:14px;font-weight:700;margin-top:2px;">Свободные очки характеристик</div>
+                </div>
+                <span id="prof-free-points" style="font-size:22px;font-weight:900;color:var(--accent);">0</span>
+            </div>
+
+            <div class="sl-skills-grid">
+                <div class="sl-skill-card" onclick="allocateSkill('gathering')">
+                    <div>
+                        <div class="sl-skill-code">[ СБОР · LCK-I ]</div>
+                        <div class="sl-skill-name">Собирательство</div>
+                        <div class="sl-skill-desc">Шанс x2 добычи ресурсов</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-gathering" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('mastery')">
+                    <div>
+                        <div class="sl-skill-code">[ РЕМЕСЛО · INT ]</div>
+                        <div class="sl-skill-name">Мастерство</div>
+                        <div class="sl-skill-desc">Бонус в крафте и ковке</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-mastery" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('luck')">
+                    <div>
+                        <div class="sl-skill-code">[ УДАЧА · CRT ]</div>
+                        <div class="sl-skill-name">Удача</div>
+                        <div class="sl-skill-desc">Монеты и критический импульс</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-luck" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('corePower')">
+                    <div>
+                        <div class="sl-skill-code">[ ЯДРО · STR ]</div>
+                        <div class="sl-skill-name">Резонанс Ядра</div>
+                        <div class="sl-skill-desc" id="desc-corePower">+1 XP за 1 клик</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-corePower" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('efficiency')">
+                    <div>
+                        <div class="sl-skill-code">[ КОНТРОЛЬ · AGI ]</div>
+                        <div class="sl-skill-name">Экономия импульса</div>
+                        <div class="sl-skill-desc" id="desc-efficiency">Снижает трату энергии за клик</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-efficiency" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('stamina')">
+                    <div>
+                        <div class="sl-skill-code">[ РЕЗЕРВ · VIT ]</div>
+                        <div class="sl-skill-name">Резерв энергии</div>
+                        <div class="sl-skill-desc" id="desc-stamina">+5 к максимуму энергии</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-stamina" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+                <div class="sl-skill-card" onclick="allocateSkill('regen')">
+                    <div>
+                        <div class="sl-skill-code">[ ПОТОК · MP ]</div>
+                        <div class="sl-skill-name">Скорость восстановления</div>
+                        <div class="sl-skill-desc" id="desc-regen">-1 сек до +1 энергии</div>
+                    </div>
+                    <div class="sl-skill-right"><span id="skill-regen" class="sl-skill-val">0</span><span class="sl-plus-btn">+</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sl-panel-stats" class="sl-subpanel" style="display:none;">
+            <div class="sl-stat-list">
+                <div class="sl-stat-row"><span>Добыто руды в экспедициях</span><b id="stat-ore">0</b></div>
+                <div class="sl-stat-row"><span>Собрано трав и реагентов</span><b id="stat-plants">0</b></div>
+                <div class="sl-stat-row"><span>Выковано и создано предметов</span><b id="stat-forged">0</b></div>
+                <div class="sl-stat-row"><span>Совершено импульсов Ядра</span><b id="stat-clicks">0</b></div>
+            </div>
+        </div>
+
+        <div id="sl-panel-ach" class="sl-subpanel" style="display:none;"></div>
+    </div>
+</section>
+
+        <section id="screen-support" class="screen game-screen">
+            <div class="main-content">
+                <div id="support-list-view">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;width:100%;">
+                        <h2 style="font-size:22px;">Поддержка</h2>
+                        
+                    </div>
+                    <div id="support-tickets-list" style="width:100%;display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+                <div id="support-chat-view" style="display:none; flex-direction:column; height:100%; width:100%;">
+                    <div style="display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--bg-main);">
+                        <button class="back-btn" style="width:32px;height:32px;" onclick="closeChatView()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <div style="flex:1;">
+                            <h3 id="chat-header-title" style="font-size:16px;">Чат</h3>
+                        </div>
+                        <button class="sheet-close" id="chat-main-action-btn" onclick="closeCurrentTicket()">Закрыть</button>
+                    </div>
+                    <div class="chat-box" id="chat-messages-container" style="flex:1; margin:0; border-radius:0; padding:14px 20px;"></div>
+                    <div class="chat-input-row" style="padding:14px 20px; background:var(--bg-main); border-top:1px solid var(--border); width:100%; box-sizing:border-box; margin:0;">
+                        <input type="text" id="chat-input" ontouchstart="event.stopPropagation(); this.focus();" onclick="event.stopPropagation(); this.focus();" class="adm-input" style="margin-bottom:0; flex:1; border-radius:20px; padding:12px 16px;" placeholder="Напишите сообщение... (**жирный**, *курсив*, `код`)" onkeydown="if(event.key==='Enter') sendChatMessage()">
+                        <button class="btn-main" style="width:auto; margin:0; padding:0 18px; height:46px; border-radius:20px;" onclick="sendChatMessage()">></button>
+                    </div>
+        </section>
+
+        <section id="screen-settings" class="screen game-screen">
+            <div class="main-content">
+                <h2 style="font-size:22px;margin-bottom:15px;width:100%;">Настройки</h2>
+                <div class="settings-group-title">Оформление</div>
+                <div class="settings-group">
+                    <div class="settings-item" onclick="toggleTheme()">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div class="loc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></div>
+                            <div class="settings-item-left"><p>Тема оформления</p><span>Переключить светлую / тёмную</span></div>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </div>
+                <div class="settings-group-title">Данные аккаунта</div>
+                <div class="settings-group">
+                    <div class="settings-item danger-item" onclick="resetProgress()">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div class="loc-icon" style="color:#d9363e;background:rgba(217,54,62,0.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></div>
+                            <div class="settings-item-left"><p style="color:#d9363e;">Сбросить прогресс</p><span>Обнулить уровень, ресурсы и казармы</span></div>
+                        </div>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-admin" class="screen game-screen">
+            <div class="main-content">
+                <h2 style="font-size:22px;margin-bottom:15px;width:100%;">Центр управления</h2>
+                <div id="admin-tabs-slot"></div>
+                <div id="admin-body-slot"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="mobile-nav-slot" id="mobile-nav-slot">
+        <nav class="bottom-nav" id="main-nav" style="display:none;">
+            <div class="nav-item" id="nav-craft" onclick="handleNav('screen-craft','nav-craft')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                <span>Крафт</span>
+            </div>
+            <div class="nav-item" id="nav-inventory" onclick="handleNav('screen-inventory','nav-inventory')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Инвентарь</span>
+            </div>
+            <div class="nav-item active" id="nav-core" onclick="handleNav('screen-main','nav-core')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Ядро</span>
+            </div>
+            <div class="nav-item" id="nav-map" onclick="handleNav('screen-map','nav-map')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+    <span>Карта</span>
+</div>
+            <div class="nav-item" id="nav-profile" onclick="handleNav('screen-profile','nav-profile')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Профиль</span>
+            </div>
+        </nav>
+    </div>
+
+    
+    <div class="sheet-overlay" id="labOverlay" onclick="closeLabSheet()"></div>
+    <div class="bottom-sheet" id="labSheet">
+      <div class="sheet-handle" onclick="closeLabSheet()"></div>
+      <div class="sheet-head">
+        <div><h3>Биолаборатория</h3><p>Скрещивание культур и химический синтез</p></div>
+        <button class="sheet-close" onclick="closeLabSheet()">Закрыть</button>
+      </div>
+      <div class="sheet-body" id="lab-sheet-body"></div>
+    </div>
+    <div class="sheet-overlay" id="shopOverlay" onclick="closeShopSheet()"></div>
+    <div class="bottom-sheet" id="shopSheet">
+        <div class="sheet-handle" onclick="closeShopSheet()"></div>
+        <div class="sheet-head">
+            <div><h3>Магазин</h3><p>Баланс: <b class="main-coins" style="color:var(--accent);">0</b> монет</p></div>
+            <button class="sheet-close" onclick="closeShopSheet()">Закрыть</button>
+        </div>
+        <div class="sheet-body" id="shop-items-list"></div>
+    </div>
+
+    <div class="sheet-overlay" id="npcOverlay" onclick="closeNpcSheet()"></div>
+    <div class="bottom-sheet" id="npcSheet">
+      <div class="sheet-handle" onclick="closeNpcSheet()"></div>
+      <div class="sheet-head">
+        <div><h3 id="npc-sheet-title">Боец</h3><p id="npc-sheet-sub">Статистика</p></div>
+        <button class="sheet-close" onclick="closeNpcSheet()">Закрыть</button>
+      </div>
+      <div class="sheet-body" id="npc-sheet-body"></div>
+    </div>
+</div>
+
+    <div class="item-details-overlay" id="itemDetailsOverlay" onclick="closeItemDetails()"></div>
+    <div class="item-details-panel" id="itemDetailsPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 id="item-details-title" style="font-size:18px;">Предмет</h3>
+            <button class="sheet-close" onclick="closeItemDetails()">✕</button>
+        </div>
+        <div id="item-details-body" style="flex:1; overflow-y:auto;"></div>
+    </div>
+    <script src="data/world.js?v=1797840943"></script>
+    <script src="data/biochem.js?v=1797840943"></script>
+        <script src="data/npc.js?v=1797840943"></script>
+        <script src="js/logic/game_math.js?v=1797840943"></script>
+    <script src="js/logic/progression.js?v=1797840943"></script>
+    <script src="js/logic/equipment_rules.js?v=1797840943"></script>
+    <script src="js/logic/world_rules.js?v=1797840943"></script>
+    <script src="data/quests.js?v=1797840943"></script>
+        <script src="core/api_client.js?v=1797840943"></script>
+    <script src="js/logic/rewards_docs.js?v=1797840943"></script>
+    <script src="js/vue/vue_inventory_component.js?v=1797840943"></script>
+    <script src="js/alpine/alpine_core_widget.js?v=1797840943"></script>
+    <script src="core/api.js?v=1797840943"></script>
+    <script src="core/state.js?v=1797840943"></script>
+    <script src="core/auth.js?v=1797840943"></script>
+    <script src="core/nav.js?v=1797840943"></script>
+    <script src="js/game/core_clicker.js?v=1797840943"></script>
+    <script src="js/game/craft.js?v=1797840943"></script>
+    <script src="js/game/map.js?v=1797840943"></script>
+    <script src="js/game/inventory.js?v=1797840943"></script>
+    <script src="js/game/mail.js?v=1797840943"></script>
+    <script src="js/game/profile.js?v=1797840943"></script>
+    <script src="js/game/enchanter.js?v=1797840943"></script>
+        <script src="js/game/garden.js?v=1797840943"></script>
+    <script src="js/lab/genetics_core.js?v=1797840943"></script>
+    <script src="js/lab/recruit_types.js?v=1797840943"></script>
+    <script src="js/lab/lab_symbiosis.js?v=1797840943"></script>
+    <script src="js/lab/alchemy.js?v=1797840943"></script>
+    <script src="js/lab/lab.js?v=1797840943"></script>
+    <script src="js/game/quests.js?v=1797840943"></script>
+    <script src="js/game/shop.js?v=1797840943"></script>
+    <script src="js/game/status.js?v=1797840943"></script>
+    <script src="js/game/support.js?v=1797840943"></script>
+    <script src="js/admin/admin_npc.js?v=1797840943"></script>
+    <script src="js/logic/reforge_logic.js?v=1797840943"></script>
+        <script src="js/admin/admin_ed_general.js?v=1797840943"></script>
+    <script src="js/admin/admin_ed_lab.js?v=1797840943"></script>
+    <script src="js/admin/admin_ed_main.js?v=1797840943"></script>
+    <script src="js/admin/admin.js?v=1797840943"></script>
+    
+    <script>if (typeof enterGame === 'function') enterGame(false);</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+:root {
+    --bg-main: #f5f6f8;
+    --bg-card: #ffffff;
+    --text-main: #1a1a1a;
+    --text-muted: #7a828e;
+    --accent: #ff6b00;
+    --accent-light: #fff0e5;
+    --accent-glow: rgba(255, 107, 0, 0.36);
+    --border: #eaecef;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    --btn-disabled-bg: #e5e7eb;
+    --btn-disabled-text: #9ca3af;
+    --radius: 16px;
+    --nav-h: 78px;
+}
+body.dark {
+    --bg-main: #060913;
+    --bg-card: #10172a;
+    --text-main: #e8eef7;
+    --text-muted: #7f8ea8;
+    --accent: #2b7fff;
+    --accent-light: rgba(43, 127, 255, 0.18);
+    --accent-glow: rgba(43, 127, 255, 0.45);
+    --border: #1e2942;
+    --shadow: 0 4px 18px rgba(0,0,0,0.35);
+    --btn-disabled-bg: #1c253b;
+    --btn-disabled-text: #5b6b8c;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    
+    
+    outline: none;
+}
+
+input, select, textarea {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-touch-callout: default !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+}
+
+
+input, textarea, select {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-touch-callout: default !important;
+    pointer-events: auto !important;
+    caret-color: var(--accent);
+}
+
+/* INPUT-UNLOCK */
+input, textarea, select {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-touch-callout: default !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    caret-color: var(--accent) !important;
+}
+
+/* === Единые отступы и пунктирный контур нижней панели === */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+    padding: 14px 14px 96px !important;
+}
+
+.action-cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 4px 0 !important;
+}
+
+.shop-card {
+    padding: 14px 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+    min-width: 0 !important;
+}
+
+.shop-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+}
+
+.stats-block,
+.craft-card,
+.location-card,
+.rpg-sys-panel,
+.inv-slot,
+.shop-item {
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+.craft-card,
+.location-card,
+.stats-block {
+    padding: 14px !important;
+}
+
+.craft-header,
+.loc-header {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.craft-title,
+.loc-title {
+    gap: 10px !important;
+}
+
+.btn-craft,
+.btn-go,
+.btn-main {
+    margin-top: 8px !important;
+    border: none !important;
+}
+
+.bottom-nav {
+    border-top: 1.5px dashed var(--border) !important;
+}

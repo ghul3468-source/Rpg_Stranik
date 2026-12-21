@@ -1,0 +1,70 @@
+.tab-content { display: none; width: 100%; }
+.tab-content.active { display: block; }
+
+/* === Единые отступы и пунктирный контур нижней панели === */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+    padding: 14px 14px 96px !important;
+}
+
+.action-cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 4px 0 !important;
+}
+
+.shop-card {
+    padding: 14px 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+    min-width: 0 !important;
+}
+
+.shop-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+}
+
+.stats-block,
+.craft-card,
+.location-card,
+.rpg-sys-panel,
+.inv-slot,
+.shop-item {
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+.craft-card,
+.location-card,
+.stats-block {
+    padding: 14px !important;
+}
+
+.craft-header,
+.loc-header {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.craft-title,
+.loc-title {
+    gap: 10px !important;
+}
+
+.btn-craft,
+.btn-go,
+.btn-main {
+    margin-top: 8px !important;
+    border: none !important;
+}
+
+.bottom-nav {
+    border-top: 1.5px dashed var(--border) !important;
+}

@@ -1,0 +1,75 @@
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-box { background: var(--accent-light); padding: 14px; border-radius: 12px; }
+.stat-box p { font-size: 11px; color: var(--text-main); margin-bottom: 4px; }
+.stat-box span { font-size: 18px; font-weight: 700; color: var(--accent); }
+.profile-row { background: var(--bg-card); border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); width: 100%; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.profile-row div p { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.profile-row div h3 { font-size: 15px; font-weight: 600; }
+
+/* === Единые отступы и пунктирный контур нижней панели === */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+    padding: 14px 14px 96px !important;
+}
+
+.action-cards-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 4px 0 !important;
+}
+
+.shop-card {
+    padding: 14px 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+    min-width: 0 !important;
+}
+
+.shop-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+}
+
+.stats-block,
+.craft-card,
+.location-card,
+.rpg-sys-panel,
+.inv-slot,
+.shop-item {
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+.craft-card,
+.location-card,
+.stats-block {
+    padding: 14px !important;
+}
+
+.craft-header,
+.loc-header {
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.craft-title,
+.loc-title {
+    gap: 10px !important;
+}
+
+.btn-craft,
+.btn-go,
+.btn-main {
+    margin-top: 8px !important;
+    border: none !important;
+}
+
+.bottom-nav {
+    border-top: 1.5px dashed var(--border) !important;
+}

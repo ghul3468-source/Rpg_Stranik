@@ -1,0 +1,24 @@
+# Python кэш и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+
+# Локальная база данных и секретный ключ сессий
+backend/instance/
+*.db
+*.sqlite3
+.secret_key
+.env
+
+# Системные и IDE файлы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.idea/
