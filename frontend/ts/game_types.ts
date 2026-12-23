@@ -9,6 +9,8 @@
 
 export type ItemTag = 'ШЛЕМ' | 'БРОНЯ' | 'ШТАНЫ' | 'ОБУВЬ' | 'ИНСТР' | 'ОРУЖ' | 'ЩИТ' | 'АРТЕФАКТ' | 'ЗЕЛЬЕ' | 'РЕСУРС';
 
+export type HunterRank = 'F' | 'E' | 'D' | 'C' | 'B' | 'A' | 'S';
+
 export interface PlayerStats {
     coreClicks: number;
     clicks: number;
@@ -37,7 +39,7 @@ export interface UserState {
     maxEnergy: number;
     coins: number;
     gems: number;
-    rank: 'F' | 'E' | 'D' | 'C' | 'B' | 'A' | 'S';
+    rank: HunterRank;
     rankPoints: number;
     stats: PlayerStats;
     equipment: PlayerEquipment;
