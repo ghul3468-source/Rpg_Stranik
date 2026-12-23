@@ -41,8 +41,8 @@ def create_app():
                     if isinstance(data, dict) and data.get("uid"):
                         session.permanent = True
                         session["uid"] = int(data["uid"])
-                except Exception:
-                    pass
+                except (KeyError, TypeError, ValueError):
+                    return None
 
     @app.after_request
     def add_security_headers(response):

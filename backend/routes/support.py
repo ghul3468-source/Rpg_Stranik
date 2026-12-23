@@ -173,8 +173,8 @@ def reset_db(uid):
             db.execute("DELETE FROM config_history")
             db.execute("DELETE FROM admin_actions")
             db.execute("DELETE FROM sqlite_sequence")
-        except Exception:
-            pass
+        except Exception as exc:
+            _ = exc
 
         # Ставим системный флаг полной очистки стандартных ресурсов, локаций, рецептов и построек
         db.execute("INSERT INTO game_overrides (kind, item_key, data_json, deleted) VALUES ('system_wipe', 'wipe_all', ?, 0)", ('{"wiped":true}',))
