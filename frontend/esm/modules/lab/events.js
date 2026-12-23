@@ -3,10 +3,12 @@
  * @module esm/modules/lab/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `extractMemberDnaSample` (слой `events`).
  * @param {unknown} memberId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function extractMemberDnaSample(memberId) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -35,7 +37,7 @@ export function extractMemberDnaSample(memberId) {
  * Функция `evolveMemberTrait` (слой `events`).
  * @param {unknown} memberId
  * @param {unknown} traitId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function evolveMemberTrait(memberId, traitId) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -62,7 +64,7 @@ export function evolveMemberTrait(memberId, traitId) {
  * Функция `awakenLocusGene` (слой `events`).
  * @param {unknown} memberId
  * @param {unknown} locusId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function awakenLocusGene(memberId, locusId) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -95,7 +97,7 @@ export function awakenLocusGene(memberId, locusId) {
 /**
  * Функция `removeLabMember` (слой `events`).
  * @param {unknown} memberId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function removeLabMember(memberId) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -120,7 +122,7 @@ export function removeLabMember(memberId) {
 /**
  * Функция `stabilizeLabMember` (слой `events`).
  * @param {unknown} memberId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function stabilizeLabMember(memberId) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -146,7 +148,7 @@ export function stabilizeLabMember(memberId) {
 
 /**
  * Функция `processLabDiseasesTick` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function processLabDiseasesTick() {
     if (!State || !State.labCrew || !Array.isArray(State.labCrew.members)) return;
@@ -199,7 +201,7 @@ export function processLabDiseasesTick() {
 /**
  * Функция `startSerumFromInventory` (слой `events`).
  * @param {unknown} memberId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function startSerumFromInventory(memberId) {
     pendingSerumMemberId = memberId;
@@ -209,7 +211,7 @@ export function startSerumFromInventory(memberId) {
 
 /**
  * Функция `cancelPendingSerum` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function cancelPendingSerum() {
     pendingSerumMemberId = null;
@@ -220,7 +222,7 @@ export function cancelPendingSerum() {
  * Функция `switchLabMemberSubTab` (слой `events`).
  * @param {unknown} memberId
  * @param {unknown} tabName
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function switchLabMemberSubTab(memberId, tabName) {
     labMemberSubTabs[memberId] = tabName;
@@ -229,7 +231,7 @@ export function switchLabMemberSubTab(memberId, tabName) {
 
 /**
  * Функция `toggleLabReportBox` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function toggleLabReportBox() {
     showLabReportBox = !showLabReportBox;
@@ -239,7 +241,7 @@ export function toggleLabReportBox() {
 /**
  * Функция `collectBioDrop` (слой `events`).
  * @param {unknown} memberId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function collectBioDrop(memberId) {
     ensureLabCrewState();
@@ -264,7 +266,7 @@ export function collectBioDrop(memberId) {
 
 /**
  * Функция `openLabScreen` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function openLabScreen() {
     if ((State.user.level || 1) < 5) {
@@ -276,8 +278,8 @@ export function openLabScreen() {
 
 /**
  * Функция `switchLabTab` (слой `events`).
- * @param {unknown} tab
- * @returns {unknown}
+ * @param {string} tab
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function switchLabTab(tab) {
     labTab = tab;
@@ -286,7 +288,7 @@ export function switchLabTab(tab) {
 
 /**
  * Функция `openChemShopSheet` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function openChemShopSheet() {
     let ov = document.getElementById('chemShopOverlay');
@@ -318,7 +320,7 @@ export function openChemShopSheet() {
 
 /**
  * Функция `closeChemShopSheet` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function closeChemShopSheet() {
     document.getElementById('chemShopOverlay')?.classList.remove('active');
@@ -327,9 +329,9 @@ export function closeChemShopSheet() {
 
 /**
  * Функция `buyChemItem` (слой `events`).
- * @param {unknown} id
+ * @param {string | number} id
  * @param {unknown} price
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function buyChemItem(id, price) {
     if ((State.user.coins || 0) < price) return showToast('Недостаточно монет');
@@ -345,7 +347,7 @@ export function buyChemItem(id, price) {
 /**
  * Функция `doLabReaction` (слой `events`).
  * @param {unknown} rxId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function doLabReaction(rxId) {
     const rx = (typeof LAB_REACTIONS !== 'undefined' ? LAB_REACTIONS : []).find(x => x.id === rxId);
@@ -368,8 +370,8 @@ export function doLabReaction(rxId) {
 
 /**
  * Функция `doBrewPotion` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function doBrewPotion(id) {
     const r = RECIPES.find(x => x.id === id);
@@ -392,8 +394,8 @@ export function doBrewPotion(id) {
 
 /**
  * Функция `toggleSelectLabMember` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function toggleSelectLabMember(id) {
     if (typeof pendingSerumItemId !== 'undefined' && pendingSerumItemId) {

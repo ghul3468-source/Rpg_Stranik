@@ -3,12 +3,14 @@
  * @module esm/modules/quests/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `updateQuestProgress` (слой `render`).
  * @param {unknown} type
  * @param {unknown} targetId
- * @param {unknown} amount
- * @returns {unknown}
+ * @param {number} amount
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function updateQuestProgress(type, targetId, amount) {
     amount = amount || 1;
@@ -29,7 +31,7 @@ export function updateQuestProgress(type, targetId, amount) {
 
 /**
  * Функция `renderNpcQuestsTab` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function renderNpcQuestsTab() {
     const list = document.getElementById('quests-list');
@@ -104,7 +106,7 @@ export function renderNpcQuestsTab() {
 
 /**
  * Функция `renderQuests` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function renderQuests() {
     const tGuild = document.getElementById('qtab-guild');

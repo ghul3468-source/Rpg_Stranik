@@ -3,11 +3,13 @@
  * @module esm/modules/admin/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderRecReqRow` (слой `render`).
  * @param {unknown} itemId
- * @param {unknown} qty
- * @returns {unknown}
+ * @param {number} qty
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function renderRecReqRow(itemId = '', qty = 1) {
     const iOpts = Object.values(ITEMS).map(i => '<option value="' + esc(i.id) + '" ' + (i.id === itemId ? 'selected' : '') + '>[' + esc(i.id) + '] ' + esc(i.name) + '</option>').join('');
@@ -23,7 +25,7 @@ export function renderRecReqRow(itemId = '', qty = 1) {
  * @param {unknown} itemId
  * @param {unknown} minQ
  * @param {unknown} maxQ
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function renderLocDropRow(itemId = '', minQ = 1, maxQ = 2) {
     const iOpts = Object.values(ITEMS).map(i => '<option value="' + esc(i.id) + '" ' + (i.id === itemId ? 'selected' : '') + '>[' + esc(i.id) + '] ' + esc(i.name) + '</option>').join('');
@@ -39,7 +41,7 @@ export function renderLocDropRow(itemId = '', minQ = 1, maxQ = 2) {
  * Функция `renderItemEffectRow` (слой `render`).
  * @param {unknown} type
  * @param {unknown} value
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function renderItemEffectRow(type = 'energy', value = 10) {
     return '<div class="it-eff-row" style="display:flex;gap:6px;margin-bottom:6px;align-items:center;">' +
@@ -58,13 +60,13 @@ export function renderItemEffectRow(type = 'energy', value = 10) {
 
 /**
  * Функция `renderLocDropChips` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function renderLocDropChips() {}
 
 /**
  * Функция `renderAdmin` (слой `render`).
- * @returns {Promise<unknown>}
+ * @returns {Promise<import("../../../ts/game_types.js").ApiResponse | unknown>}
  */
 export async function renderAdmin() {
     try { // renderAdmin-guard

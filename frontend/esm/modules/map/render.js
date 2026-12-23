@@ -3,9 +3,11 @@
  * @module esm/modules/map/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `getBuildingsMap` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getBuildingsMap() {
     if (!window.BUILDINGS_CONFIG) {
@@ -17,7 +19,7 @@ export function getBuildingsMap() {
 /**
  * Функция `constructBuilding` (слой `render`).
  * @param {unknown} bId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function constructBuilding(bId) {
     const bMap = getBuildingsMap();
@@ -51,7 +53,7 @@ export function constructBuilding(bId) {
 
 /**
  * Функция `renderArchitectMenuHtml` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function renderArchitectMenuHtml() {
     const bMap = getBuildingsMap();
@@ -107,7 +109,7 @@ export function renderArchitectMenuHtml() {
 /**
  * Функция `renderCurrentLocationPanel` (слой `render`).
  * @param {unknown} curLoc
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function renderCurrentLocationPanel(curLoc) {
     const isWild = !!curLoc.isWild;
@@ -204,7 +206,7 @@ export function renderCurrentLocationPanel(curLoc) {
 
 /**
  * Функция `renderMap` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function renderMap() {
     ensureRankState();

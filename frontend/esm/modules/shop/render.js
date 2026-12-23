@@ -3,9 +3,11 @@
  * @module esm/modules/shop/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderShop` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function renderShop() {
     const list = document.getElementById('shop-items-list');

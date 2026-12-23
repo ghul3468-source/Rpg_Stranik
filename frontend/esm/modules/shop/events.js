@@ -3,10 +3,12 @@
  * @module esm/modules/shop/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `openSpecificShop` (слой `events`).
  * @param {unknown} mode
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function openSpecificShop(mode) {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
@@ -30,21 +32,21 @@ export function openSpecificShop(mode) {
 
 /**
  * Функция `switchShopTab` (слой `events`).
- * @param {unknown} tab
- * @returns {unknown}
+ * @param {string} tab
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function switchShopTab(tab) { shopTab = tab; renderShop(); }
 
 /**
  * Функция `switchShopSubCat` (слой `events`).
  * @param {unknown} cat
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function switchShopSubCat(cat) { shopSubCat = cat; renderShop(); }
 
 /**
  * Функция `openShopSheet` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function openShopSheet() {
     const _sh = document.getElementById('shopSheet');
@@ -62,7 +64,7 @@ export function openShopSheet() {
 
 /**
  * Функция `closeShopSheet` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function closeShopSheet() {
     document.getElementById('shopOverlay').classList.remove('active');

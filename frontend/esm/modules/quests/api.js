@@ -5,7 +5,7 @@
 
 /**
  * Функция `syncQuestsWithLevel` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function syncQuestsWithLevel() {
     ensureRankState();

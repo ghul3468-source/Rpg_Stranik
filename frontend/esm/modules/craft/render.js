@@ -3,11 +3,13 @@
  * @module esm/modules/craft/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderActiveCraftBanner` (слой `render`).
  * @param {unknown} container
  * @param {unknown} currentTab
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function renderActiveCraftBanner(container, currentTab) {
     if (!container || !State || !State.user) return;
@@ -39,7 +41,7 @@ export function renderActiveCraftBanner(container, currentTab) {
 
 /**
  * Функция `renderReforgeTabHtml` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function renderReforgeTabHtml() {
     if (typeof ReforgeLogic === 'undefined') return '';
@@ -82,8 +84,8 @@ export function renderReforgeTabHtml() {
 
 /**
  * Функция `renderCraftTab` (слой `render`).
- * @param {unknown} tab
- * @returns {unknown}
+ * @param {string} tab
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function renderCraftTab(tab) {
     const c = document.getElementById('tab-' + tab);

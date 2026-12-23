@@ -3,9 +3,11 @@
  * @module esm/modules/quests/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `getAllQuestDefs` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function getAllQuestDefs() {
     const timed = (State.quests || []).filter(q => (q.isDaily || q.isWeekly) && q.def).map(q => q.def);
@@ -14,7 +16,7 @@ export function getAllQuestDefs() {
 
 /**
  * Функция `checkTimedQuests` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function checkTimedQuests() {
     const now = Date.now();
@@ -63,7 +65,7 @@ export function checkTimedQuests() {
 /**
  * Функция `getQuestRank` (слой `events`).
  * @param {unknown} qd
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function getQuestRank(qd) {
     if (qd && qd.rank && HUNTER_RANKS.includes(qd.rank.toUpperCase())) return qd.rank.toUpperCase();
@@ -77,7 +79,7 @@ export function getQuestRank(qd) {
 /**
  * Функция `formatMs` (слой `events`).
  * @param {unknown} ms
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function formatMs(ms) {
     const sec = Math.max(0, Math.floor(ms / 1000));
@@ -90,9 +92,9 @@ export function formatMs(ms) {
 
 /**
  * Функция `switchQuestsMainTab` (слой `events`).
- * @param {unknown} tab
+ * @param {string} tab
  * @param {unknown} el
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function switchQuestsMainTab(tab, el) {
     questsMainTab = tab === 'npc' ? 'npc' : 'guild';
@@ -107,8 +109,8 @@ export function switchQuestsMainTab(tab, el) {
 
 /**
  * Функция `startQuest` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function startQuest(id) {
     const q = State.quests.find(x => x.id === id);
@@ -117,8 +119,8 @@ export function startQuest(id) {
 
 /**
  * Функция `deliverQuest` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function deliverQuest(id) {
     const q = State.quests.find(x => x.id === id);
@@ -133,8 +135,8 @@ export function deliverQuest(id) {
 
 /**
  * Функция `claimReward` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").QuestContract | unknown}
  */
 export function claimReward(id) {
     const q = State.quests.find(x => x.id === id);

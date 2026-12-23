@@ -3,9 +3,11 @@
  * @module esm/modules/lab_symbiosis/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderNicheBreedingCardHtml` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function renderNicheBreedingCardHtml() {
     ensureLabCrewState();

@@ -5,7 +5,7 @@
 
 /**
  * Функция `admDeleteCrewMember` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admDeleteCrewMember() {
     const memId = document.getElementById('my-mem-sel')?.value;
@@ -26,7 +26,7 @@ export function admDeleteCrewMember() {
 /**
  * Функция `loadMyCrewMemberToEdit` (слой `api`).
  * @param {unknown} memId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadMyCrewMemberToEdit(memId) {
     const m = (State.labCrew?.members || []).find(x => x.id === memId);
@@ -48,7 +48,7 @@ export function loadMyCrewMemberToEdit(memId) {
 
 /**
  * Функция `saveMyCrewMemberEdit` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function saveMyCrewMemberEdit() {
     const memId = document.getElementById('my-mem-sel')?.value;
@@ -112,7 +112,7 @@ export function saveMyCrewMemberEdit() {
 /**
  * Функция `loadNpcQuestToEditor` (слой `api`).
  * @param {unknown} nqId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadNpcQuestToEditor(nqId) {
     const map = getNpcQuestsMap();
@@ -138,7 +138,7 @@ export function loadNpcQuestToEditor(nqId) {
 
 /**
  * Функция `admSaveNpcQuest` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveNpcQuest() {
     const id = (document.getElementById('ed-nq-id')?.value || '').trim();
@@ -170,8 +170,8 @@ export function admSaveNpcQuest() {
 
 /**
  * Функция `loadItemToEditor` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadItemToEditor(id) {
     const it = ITEMS[id]; if (!it) return;
@@ -194,8 +194,8 @@ export function loadItemToEditor(id) {
 
 /**
  * Функция `loadLocToEditor` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadLocToEditor(id) {
     const loc = LOCATIONS.find(l => l.id === id); if (!loc) return;
@@ -215,8 +215,8 @@ export function loadLocToEditor(id) {
 
 /**
  * Функция `loadRecToEditor` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadRecToEditor(id) {
     const rec = RECIPES.find(r => r.id === id); if (!rec) return;
@@ -236,8 +236,8 @@ export function loadRecToEditor(id) {
 
 /**
  * Функция `loadQuestToEditor` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadQuestToEditor(id) {
     const allQ = [...(typeof QUESTS_DATA !== 'undefined' ? QUESTS_DATA : []), ...(typeof DAILY_QUESTS_POOL !== 'undefined' ? DAILY_QUESTS_POOL : []), ...(typeof WEEKLY_QUESTS_POOL !== 'undefined' ? WEEKLY_QUESTS_POOL : [])];
@@ -261,7 +261,7 @@ export function loadQuestToEditor(id) {
 /**
  * Функция `admPost` (слой `api`).
  * @param {unknown} payload
- * @returns {Promise<unknown>}
+ * @returns {Promise<import("../../../ts/game_types.js").ApiResponse | unknown>}
  */
 export async function admPost(payload) {
     const d = await Api.post('/api/admin/action', payload);
@@ -274,7 +274,7 @@ export async function admPost(payload) {
 
 /**
  * Функция `admSendMail` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSendMail() {
     const mode = document.getElementById('mail-mode')?.value || 'all';
@@ -303,7 +303,7 @@ export function admSendMail() {
 
 /**
  * Функция `admSaveQuest` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveQuest() {
     const id = document.getElementById('ed-q-id').value.trim();
@@ -328,7 +328,7 @@ export function admSaveQuest() {
 
 /**
  * Функция `admSaveItem` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveItem() {
     const idEl = document.getElementById('ed-it-id');
@@ -386,7 +386,7 @@ export function admSaveItem() {
 
 /**
  * Функция `admSaveLoc` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveLoc() {
     const id = document.getElementById('ed-loc-id').value.trim(); if (!id) return showToast('ID');
@@ -398,7 +398,7 @@ export function admSaveLoc() {
 
 /**
  * Функция `admSaveRec` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveRec() {
     const id = document.getElementById('ed-rec-id').value.trim(); if (!id) return showToast('ID');
@@ -408,7 +408,7 @@ export function admSaveRec() {
 
 /**
  * Функция `admSaveDesign` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveDesign() {
     admPost({ action: 'save_theme', theme: {
@@ -422,7 +422,7 @@ export function admSaveDesign() {
 /**
  * Функция `admSaveRoles` (слой `api`).
  * @param {unknown} uid
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveRoles(uid) {
     const list = Array.from(document.querySelectorAll('.role-chk-' + uid + ':checked')).map(x => x.value);
@@ -431,7 +431,7 @@ export function admSaveRoles(uid) {
 
 /**
  * Функция `saveAdminDrafts` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function saveAdminDrafts() {
     const tab = document.getElementById('adm-tab-edit');
@@ -455,8 +455,8 @@ export function saveAdminDrafts() {
 
 /**
  * Функция `loadRankToEditor` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadRankToEditor(id) {
     const rk = RANKS_LIST.find(x => x.id === id);
@@ -471,7 +471,7 @@ export function loadRankToEditor(id) {
 
 /**
  * Функция `admSaveRank` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveRank() {
     const id = (document.getElementById('ed-rk-id').value || '').trim().toUpperCase();
@@ -493,7 +493,7 @@ export function admSaveRank() {
 /**
  * Функция `loadLabRoleToEditor` (слой `api`).
  * @param {unknown} roleId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadLabRoleToEditor(roleId) {
     const map = typeof LAB_TENDENCIES !== 'undefined' ? LAB_TENDENCIES : {};
@@ -513,7 +513,7 @@ export function loadLabRoleToEditor(roleId) {
 
 /**
  * Функция `admSaveLabRole` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveLabRole() {
     const id = (document.getElementById('ed-lr-id')?.value || '').trim();
@@ -536,7 +536,7 @@ export function admSaveLabRole() {
 /**
  * Функция `loadGemOfferToEditor` (слой `api`).
  * @param {unknown} gId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function loadGemOfferToEditor(gId) {
     const list = typeof GEM_OFFERS !== 'undefined' ? GEM_OFFERS : [];
@@ -552,7 +552,7 @@ export function loadGemOfferToEditor(gId) {
 
 /**
  * Функция `admSaveGemOffer` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admSaveGemOffer() {
     const id = (document.getElementById('ed-gm-id')?.value || '').trim();

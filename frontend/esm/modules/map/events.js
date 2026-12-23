@@ -3,9 +3,11 @@
  * @module esm/modules/map/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `handleForgeMasterContract` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function handleForgeMasterContract() {
     if (!State.user) return;
@@ -40,7 +42,7 @@ export function handleForgeMasterContract() {
 
 /**
  * Функция `isPlayerResting` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function isPlayerResting() {
     return !!(State.user && State.user.isResting);
@@ -49,7 +51,7 @@ export function isPlayerResting() {
 /**
  * Функция `stopHutRest` (слой `events`).
  * @param {unknown} reasonMsg
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function stopHutRest(reasonMsg = '') {
     if (State.user) State.user.isResting = false;
@@ -67,7 +69,7 @@ export function stopHutRest(reasonMsg = '') {
 
 /**
  * Функция `startHutRestLoop` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function startHutRestLoop() {
     if (hutRestTimerId) clearInterval(hutRestTimerId);
@@ -98,7 +100,7 @@ export function startHutRestLoop() {
 
 /**
  * Функция `toggleHutRest` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function toggleHutRest() {
     if (isPlayerResting()) {
@@ -124,8 +126,8 @@ export function toggleHutRest() {
 
 /**
  * Функция `switchArchitectSubTab` (слой `events`).
- * @param {unknown} tab
- * @returns {unknown}
+ * @param {string} tab
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function switchArchitectSubTab(tab) {
     architectSubTab = tab;
@@ -135,7 +137,7 @@ export function switchArchitectSubTab(tab) {
 /**
  * Функция `hasBuilt` (слой `events`).
  * @param {unknown} bId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function hasBuilt(bId) {
     const built = Array.isArray(State.user.builtBuildings) ? State.user.builtBuildings : [];
@@ -144,7 +146,7 @@ export function hasBuilt(bId) {
 
 /**
  * Функция `getBuiltGardenBedsCount` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getBuiltGardenBedsCount() {
     const bMap = getBuildingsMap();
@@ -159,7 +161,7 @@ export function getBuiltGardenBedsCount() {
 
 /**
  * Функция `hasHomeWorkbenchBuilt` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function hasHomeWorkbenchBuilt() {
     const bMap = getBuildingsMap();
@@ -168,7 +170,7 @@ export function hasHomeWorkbenchBuilt() {
 
 /**
  * Функция `getHomeWorkbenchLevel` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getHomeWorkbenchLevel() {
     const bMap = getBuildingsMap();
@@ -183,7 +185,7 @@ export function getHomeWorkbenchLevel() {
 
 /**
  * Функция `getHomeEnchanterLevel` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getHomeEnchanterLevel() {
     const bMap = getBuildingsMap();
@@ -198,7 +200,7 @@ export function getHomeEnchanterLevel() {
 
 /**
  * Функция `hasHomeForgeBuilt` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function hasHomeForgeBuilt() {
     const bMap = getBuildingsMap();
@@ -207,7 +209,7 @@ export function hasHomeForgeBuilt() {
 
 /**
  * Функция `getHearthRestBonus` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getHearthRestBonus() {
     const bMap = getBuildingsMap();
@@ -220,7 +222,7 @@ export function getHearthRestBonus() {
 
 /**
  * Функция `ensurePlayerLocation` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function ensurePlayerLocation() {
     if (State.user && State.user.isResting && !hutRestTimerId) State.user.isResting = false;
@@ -231,7 +233,7 @@ export function ensurePlayerLocation() {
 
 /**
  * Функция `getAllMapLocations` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getAllMapLocations() {
     const wilds = (typeof LOCATIONS !== 'undefined' ? LOCATIONS : []).map(l => ({
@@ -245,8 +247,8 @@ export function getAllMapLocations() {
 
 /**
  * Функция `getDefaultLocRank` (слой `events`).
- * @param {unknown} loc
- * @returns {unknown}
+ * @param {import("../../../ts/game_types.js").MapLocation} loc
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getDefaultLocRank(loc) {
     if (loc.rank && typeof HUNTER_RANKS !== 'undefined' && HUNTER_RANKS.includes(loc.rank.toUpperCase())) return loc.rank.toUpperCase();
@@ -261,7 +263,7 @@ export function getDefaultLocRank(loc) {
 /**
  * Функция `setMapCategoryFilter` (слой `events`).
  * @param {unknown} cat
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function setMapCategoryFilter(cat) {
     mapFilterCat = cat;
@@ -271,7 +273,7 @@ export function setMapCategoryFilter(cat) {
 /**
  * Функция `travelToLocation` (слой `events`).
  * @param {unknown} locId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function travelToLocation(locId) {
     if (typeof isPlayerResting === 'function' && isPlayerResting()) return showToast('Вы отдыхаете у очага — сначала встаньте');
@@ -301,7 +303,7 @@ export function travelToLocation(locId) {
 /**
  * Функция `restAtCurrentHub` (слой `events`).
  * @param {unknown} hubType
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function restAtCurrentHub(hubType) {
     if (hubType === 'hut') return toggleHutRest();
@@ -321,7 +323,7 @@ export function restAtCurrentHub(hubType) {
 /**
  * Функция `getLocalNpcQuestStatus` (слой `events`).
  * @param {unknown} locId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function getLocalNpcQuestStatus(locId) {
     const map = window.NPC_QUESTS_DATA || {};
@@ -352,7 +354,7 @@ export function getLocalNpcQuestStatus(locId) {
 
 /**
  * Функция `talkToLocalNpc` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function talkToLocalNpc() {
     ensurePlayerLocation();
@@ -442,7 +444,7 @@ export function talkToLocalNpc() {
 
 /**
  * Функция `updateMainScreenContext` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function updateMainScreenContext() {
     ensurePlayerLocation();
@@ -625,8 +627,8 @@ const widget = document.getElementById('garden-widget');
 
 /**
  * Функция `goToLocation` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function goToLocation(id) {
     if (typeof isPlayerResting === 'function' && isPlayerResting()) return showToast('Вы отдыхаете у очага — сначала встаньте');

@@ -5,7 +5,7 @@
 
 /**
  * Функция `syncRestLockOverlay` (слой `api`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").MapLocation | unknown}
  */
 export function syncRestLockOverlay() {
     const active = typeof isPlayerResting === 'function' && isPlayerResting();

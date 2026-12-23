@@ -3,10 +3,12 @@
  * @module esm/modules/inventory/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `getItemEffectsList` (слой `events`).
  * @param {unknown} it
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function getItemEffectsList(it) {
     if (!it) return [];
@@ -25,7 +27,7 @@ export function getItemEffectsList(it) {
 /**
  * Функция `formatEffectLabel` (слой `events`).
  * @param {unknown} ef
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function formatEffectLabel(ef) {
     const map = {
@@ -41,7 +43,7 @@ export function formatEffectLabel(ef) {
 
 /**
  * Функция `closeItemDetails` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function closeItemDetails() {
     selectedInvItemId = null;
@@ -52,7 +54,7 @@ export function closeItemDetails() {
 /**
  * Функция `openItemDetails` (слой `events`).
  * @param {unknown} itemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function openItemDetails(itemId) {
     if (typeof pendingSerumMemberId !== 'undefined' && pendingSerumMemberId !== null) {
@@ -168,8 +170,8 @@ export function openItemDetails(itemId) {
 
 /**
  * Функция `useItem` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function useItem(id) {
     const it = ITEMS[id];
@@ -211,7 +213,7 @@ export function useItem(id) {
 /**
  * Функция `openChestItem` (слой `events`).
  * @param {unknown} itemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function openChestItem(itemId) {
     const it = ITEMS[itemId];
@@ -240,7 +242,7 @@ export function openChestItem(itemId) {
 /**
  * Функция `startSerumInjectionFromInv` (слой `events`).
  * @param {unknown} serumItemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function startSerumInjectionFromInv(serumItemId) {
     pendingSerumItemId = serumItemId;

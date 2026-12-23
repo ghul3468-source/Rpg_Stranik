@@ -3,9 +3,11 @@
  * @module esm/modules/profile/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderAchievementsInProfile` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function renderAchievementsInProfile() {
     const oldBottom = document.getElementById('profile-achievements-box');
@@ -43,7 +45,7 @@ export function renderAchievementsInProfile() {
 
 /**
  * Функция `renderEquipmentBoxInProfile` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function renderEquipmentBoxInProfile() {
     ensurePlayerEquipment();
@@ -99,7 +101,7 @@ export function renderEquipmentBoxInProfile() {
 
 /**
  * Функция `renderRankBoxInProfile` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function renderRankBoxInProfile() {
     setTimeout(() => { if (typeof renderEquipmentBoxInProfile === 'function') renderEquipmentBoxInProfile(); }, 0);
@@ -158,7 +160,7 @@ export function renderRankBoxInProfile() {
 
 /**
  * Функция `renderProfile` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function renderProfile() {
     if (typeof renderProfileHeader === 'function') renderProfileHeader();

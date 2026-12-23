@@ -6,7 +6,7 @@
 /**
  * Функция `submitVolunteerRequest` (слой `api`).
  * @param {unknown} fastMode
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function submitVolunteerRequest(fastMode = false) {
     ensureLabCrewState();

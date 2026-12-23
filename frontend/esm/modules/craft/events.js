@@ -3,10 +3,12 @@
  * @module esm/modules/craft/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `getRecipeCraftDurationSec` (слой `events`).
  * @param {unknown} r
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function getRecipeCraftDurationSec(r) {
     if (!r) return 5;
@@ -20,7 +22,7 @@ export function getRecipeCraftDurationSec(r) {
 
 /**
  * Функция `checkActiveCraftCompletion` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function checkActiveCraftCompletion() {
     if (!State || !State.user || !State.user.activeCraft) return false;
@@ -52,7 +54,7 @@ export function checkActiveCraftCompletion() {
 /**
  * Функция `reforgeItemAction` (слой `events`).
  * @param {unknown} itemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function reforgeItemAction(itemId) {
     const it = ITEMS[itemId];
@@ -76,7 +78,7 @@ export function reforgeItemAction(itemId) {
 /**
  * Функция `isHandCraftRecipe` (слой `events`).
  * @param {unknown} r
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function isHandCraftRecipe(r) {
     if (!r) return false;
@@ -90,7 +92,7 @@ export function isHandCraftRecipe(r) {
 
 /**
  * Функция `hasWorkbenchAccess` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function hasWorkbenchAccess() {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
@@ -104,7 +106,7 @@ export function hasWorkbenchAccess() {
 /**
  * Функция `isRecipeUnlocked` (слой `events`).
  * @param {unknown} r
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function isRecipeUnlocked(r) {
     if (!r || !r.blueprintId) return true;
@@ -115,7 +117,7 @@ export function isRecipeUnlocked(r) {
 /**
  * Функция `learnRecipeBlueprint` (слой `events`).
  * @param {unknown} recipeId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function learnRecipeBlueprint(recipeId) {
     const r = RECIPES.find(x => x.id === recipeId);
@@ -138,9 +140,9 @@ export function learnRecipeBlueprint(recipeId) {
 
 /**
  * Функция `switchCraftTab` (слой `events`).
- * @param {unknown} tab
+ * @param {string} tab
  * @param {unknown} el
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function switchCraftTab(tab, el) {
     document.querySelectorAll('#screen-craft .tab').forEach(t => t.classList.remove('active'));
@@ -152,8 +154,8 @@ export function switchCraftTab(tab, el) {
 
 /**
  * Функция `doCraft` (слой `events`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").CraftRecipe | unknown}
  */
 export function doCraft(id) {
     if (typeof isPlayerResting === 'function' && isPlayerResting()) return showToast('Вы отдыхаете у очага — сначала встаньте');

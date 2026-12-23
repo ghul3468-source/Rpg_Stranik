@@ -3,9 +3,11 @@
  * @module esm/modules/lab/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderChemShopBody` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function renderChemShopBody() {
     const body = document.getElementById('chem-shop-body');
@@ -30,7 +32,7 @@ export function renderChemShopBody() {
 
 /**
  * Функция `renderLabScreen` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").LabProcessSlot | unknown}
  */
 export function renderLabScreen() {
     const box = document.getElementById('lab-screen-body');

@@ -3,9 +3,11 @@
  * @module esm/modules/profile/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `openAchievementsModal` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function openAchievementsModal() {
     let modal = document.getElementById('ach-modal-overlay');
@@ -47,7 +49,7 @@ export function openAchievementsModal() {
  * Функция `isItemValidForSlot` (слой `events`).
  * @param {unknown} it
  * @param {unknown} slotInfo
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function isItemValidForSlot(it, slotInfo) {
     if (!it || !slotInfo) return false;
@@ -67,7 +69,7 @@ export function isItemValidForSlot(it, slotInfo) {
 /**
  * Функция `startEquipFromProfile` (слой `events`).
  * @param {unknown} slotKey
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function startEquipFromProfile(slotKey) {
     const slotInfo = PLAYER_EQUIP_SLOTS.find(s => s.key === slotKey);
@@ -88,7 +90,7 @@ export function startEquipFromProfile(slotKey) {
 
 /**
  * Функция `cancelPendingEquip` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function cancelPendingEquip() {
     pendingEquipSlot = null;
@@ -98,7 +100,7 @@ export function cancelPendingEquip() {
 /**
  * Функция `equipItemFromInventory` (слой `events`).
  * @param {unknown} itemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function equipItemFromInventory(itemId) {
     if (!pendingEquipSlot) return false;
@@ -119,7 +121,7 @@ export function equipItemFromInventory(itemId) {
 /**
  * Функция `isEquipSlotUnlocked` (слой `events`).
  * @param {unknown} slotKey
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function isEquipSlotUnlocked(slotKey) {
     return typeof EquipmentLogic !== 'undefined' ? EquipmentLogic.isSlotUnlocked(slotKey) : true;
@@ -127,7 +129,7 @@ export function isEquipSlotUnlocked(slotKey) {
 
 /**
  * Функция `ensurePlayerEquipment` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function ensurePlayerEquipment() {
     if (!State.user.equipment || typeof State.user.equipment !== 'object') {
@@ -137,7 +139,7 @@ export function ensurePlayerEquipment() {
 
 /**
  * Функция `getPlayerEquipBonuses` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function getPlayerEquipBonuses() {
     ensurePlayerEquipment();
@@ -151,7 +153,7 @@ export function getPlayerEquipBonuses() {
  * Функция `equipPlayerItem` (слой `events`).
  * @param {unknown} slotKey
  * @param {unknown} itemId
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function equipPlayerItem(slotKey, itemId) {
     ensurePlayerEquipment();
@@ -178,7 +180,7 @@ export function equipPlayerItem(slotKey, itemId) {
 /**
  * Функция `unequipPlayerItem` (слой `events`).
  * @param {unknown} slotKey
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function unequipPlayerItem(slotKey) {
     ensurePlayerEquipment();
@@ -195,7 +197,7 @@ export function unequipPlayerItem(slotKey) {
 /**
  * Функция `allocateSkill` (слой `events`).
  * @param {unknown} s
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ProfileSummary | unknown}
  */
 export function allocateSkill(s) {
     if (State.user.freePoints <= 0) return showToast('Нет очков');

@@ -3,9 +3,11 @@
  * @module esm/modules/admin/events
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `admApplyMySelfStats` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admApplyMySelfStats() {
     const u = State.user;
@@ -51,7 +53,7 @@ export function admApplyMySelfStats() {
 
 /**
  * Функция `admResetAllLabCooldowns` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admResetAllLabCooldowns() {
     if (!State.labCrew) return;
@@ -68,7 +70,7 @@ export function admResetAllLabCooldowns() {
 
 /**
  * Функция `admHealAllLabCrew` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admHealAllLabCrew() {
     if (!State.labCrew) return;
@@ -88,8 +90,8 @@ export function admHealAllLabCrew() {
 /**
  * Функция `filterSelectOptionsByQuery` (слой `events`).
  * @param {unknown} selectEl
- * @param {unknown} query
- * @returns {unknown}
+ * @param {string} query
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function filterSelectOptionsByQuery(selectEl, query) {
     if (!selectEl) return;
@@ -113,7 +115,7 @@ export function filterSelectOptionsByQuery(selectEl, query) {
 
 /**
  * Функция `attachSearchToAllItemSelects` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function attachSearchToAllItemSelects() {
     document.querySelectorAll('select.adm-item-searchable').forEach(sel => {
@@ -132,7 +134,7 @@ export function attachSearchToAllItemSelects() {
 /**
  * Функция `onAdminItemTagChange` (слой `events`).
  * @param {unknown} tagVal
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function onAdminItemTagChange(tagVal) {
     const preset = (typeof ITEM_TAG_PRESETS !== 'undefined' ? ITEM_TAG_PRESETS : []).find(p => p.tag === tagVal);
@@ -149,7 +151,7 @@ export function onAdminItemTagChange(tagVal) {
  * Функция `addMailItemRow` (слой `events`).
  * @param {unknown} defaultId
  * @param {unknown} defaultCount
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addMailItemRow(defaultId = '', defaultCount = '') {
     const list = document.getElementById('mail-items-rows') || document.getElementById('mail-items-list');
@@ -170,7 +172,7 @@ export function addMailItemRow(defaultId = '', defaultCount = '') {
 
 /**
  * Функция `getNpcQuestsMap` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function getNpcQuestsMap() {
     if (!window.NPC_QUESTS_DATA) window.NPC_QUESTS_DATA = {};
@@ -179,7 +181,7 @@ export function getNpcQuestsMap() {
 
 /**
  * Функция `updateQuestDestValue` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function updateQuestDestValue() {
     const destInp = document.getElementById('ed-q-dest');
@@ -200,7 +202,7 @@ export function updateQuestDestValue() {
  * Функция `switchAdmQuestSubTab` (слой `events`).
  * @param {unknown} sub
  * @param {unknown} el
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function switchAdmQuestSubTab(sub, el) {
     admQuestPeriod = sub;
@@ -229,8 +231,8 @@ export function switchAdmQuestSubTab(sub, el) {
 /**
  * Функция `addRecReqRow` (слой `events`).
  * @param {unknown} itemId
- * @param {unknown} qty
- * @returns {unknown}
+ * @param {number} qty
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addRecReqRow(itemId = '', qty = 1) {
     const box = document.getElementById('ed-rec-req-list');
@@ -242,7 +244,7 @@ export function addRecReqRow(itemId = '', qty = 1) {
  * @param {unknown} itemId
  * @param {unknown} minQ
  * @param {unknown} maxQ
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addLocDropRow(itemId = '', minQ = 1, maxQ = 2) {
     const box = document.getElementById('ed-loc-drops-list');
@@ -253,7 +255,7 @@ export function addLocDropRow(itemId = '', minQ = 1, maxQ = 2) {
  * Функция `addItemEffectRow` (слой `events`).
  * @param {unknown} type
  * @param {unknown} value
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addItemEffectRow(type = 'energy', value = 10) {
     const box = document.getElementById('ed-it-effects-list');
@@ -262,7 +264,7 @@ export function addItemEffectRow(type = 'energy', value = 10) {
 
 /**
  * Функция `checkDuplicateItemId` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function checkDuplicateItemId() {
     const id = (document.getElementById('ed-it-id')?.value || '').trim();
@@ -273,7 +275,7 @@ export function checkDuplicateItemId() {
 
 /**
  * Функция `clearItemEditor` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function clearItemEditor() {
     ['ed-it-id', 'ed-it-name', 'ed-it-price', 'ed-it-satiety', 'ed-it-foodgenepct', 'ed-it-key', 'ed-it-desc'].forEach(id => {
@@ -287,14 +289,14 @@ export function clearItemEditor() {
 /**
  * Функция `appendDropId` (слой `events`).
  * @param {unknown} val
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function appendDropId(val) { addLocDropRow(val, 1, 2); }
 
 /**
  * Функция `appendReqId` (слой `events`).
  * @param {unknown} val
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function appendReqId(val) { addRecReqRow(val, 1); }
 
@@ -303,7 +305,7 @@ export function appendReqId(val) { addRecReqRow(val, 1); }
  * @param {unknown} label
  * @param {unknown} codeVal
  * @param {unknown} copyable
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function makeRefRow(label, codeVal, copyable) {
     if (!copyable) {
@@ -318,8 +320,8 @@ export function makeRefRow(label, codeVal, copyable) {
 /**
  * Функция `admDelObj` (слой `events`).
  * @param {unknown} kind
- * @param {unknown} key
- * @returns {unknown}
+ * @param {string} key
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admDelObj(kind, key) {
     if (!key) return showToast('ID');
@@ -328,7 +330,7 @@ export function admDelObj(kind, key) {
 
 /**
  * Функция `admResetDesign` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admResetDesign() { admPost({ action: 'save_theme', theme: {} }); setTimeout(() => location.reload(), 350); }
 
@@ -336,20 +338,20 @@ export function admResetDesign() { admPost({ action: 'save_theme', theme: {} });
  * Функция `admBan` (слой `events`).
  * @param {unknown} uid
  * @param {unknown} b
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admBan(uid, b) { admPost({ action: 'ban', user_id: uid, banned: b }); }
 
 /**
  * Функция `admDel` (слой `events`).
  * @param {unknown} uid
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admDel(uid) { if (confirm('Удалить?')) admPost({ action: 'delete', user_id: uid }); }
 
 /**
  * Функция `restoreAdminDrafts` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function restoreAdminDrafts() {
     try {
@@ -374,7 +376,7 @@ export function restoreAdminDrafts() {
 
 /**
  * Функция `clearAdminDrafts` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function clearAdminDrafts() {
     try { localStorage.removeItem(ADM_DRAFT_KEY); } catch (e) {}
@@ -382,7 +384,7 @@ export function clearAdminDrafts() {
 
 /**
  * Функция `admApplySelfRank` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admApplySelfRank() {
     ensureRankState();
@@ -399,7 +401,7 @@ export function admApplySelfRank() {
 
 /**
  * Функция `admDelRank` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admDelRank() {
     const id = (document.getElementById('ed-rk-id').value || '').trim().toUpperCase();
@@ -416,7 +418,7 @@ export function admDelRank() {
  * @param {unknown} chance
  * @param {unknown} minV
  * @param {unknown} maxV
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addLabRoleDropRow(itemId = 'item_ore', chance = 50, minV = 1, maxV = 3) {
     const box = document.getElementById('ed-lr-drops-list');
@@ -435,7 +437,7 @@ export function addLabRoleDropRow(itemId = 'item_ore', chance = 50, minV = 1, ma
 
 /**
  * Функция `admInstantVolunteer` (слой `events`).
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admInstantVolunteer() {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -459,7 +461,7 @@ export function admInstantVolunteer() {
  * Функция `admAddLabBonus` (слой `events`).
  * @param {unknown} pts
  * @param {unknown} rep
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function admAddLabBonus(pts = 5, rep = 15) {
     if (typeof ensureLabCrewState === 'function') ensureLabCrewState();
@@ -481,7 +483,7 @@ export function admAddLabBonus(pts = 5, rep = 15) {
  * @param {unknown} chance
  * @param {unknown} minV
  * @param {unknown} maxV
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function addLootRow(containerId, itemId = 'item_ore', chance = 50, minV = 1, maxV = 2) {
     const box = document.getElementById(containerId);
@@ -501,7 +503,7 @@ export function addLootRow(containerId, itemId = 'item_ore', chance = 50, minV =
 /**
  * Функция `readLootRows` (слой `events`).
  * @param {unknown} containerId
- * @returns {unknown}
+ * @returns {import("../../../ts/game_types.js").ApiResponse | unknown}
  */
 export function readLootRows(containerId) {
     return Array.from(document.querySelectorAll('#' + containerId + ' .loot-row')).map(row => ({

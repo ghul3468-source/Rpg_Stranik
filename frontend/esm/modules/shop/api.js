@@ -6,7 +6,7 @@
 /**
  * Функция `setMarketSellCat` (слой `api`).
  * @param {unknown} cat
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function setMarketSellCat(cat) {
     marketSellCat = cat;
@@ -16,7 +16,7 @@ export function setMarketSellCat(cat) {
 /**
  * Функция `setMarketSellQuery` (слой `api`).
  * @param {unknown} q
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function setMarketSellQuery(q) {
     marketSellQuery = (q || '').trim().toLowerCase();
@@ -26,15 +26,15 @@ export function setMarketSellQuery(q) {
 /**
  * Функция `getSellPrice` (слой `api`).
  * @param {unknown} it
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function getSellPrice(it) { return typeof GameMath !== 'undefined' ? GameMath.getSellPrice(it, activeMerchantMode) : Math.max(1, Math.floor((it.price || 10) * 0.6)); }
 
 /**
  * Функция `buyItemBulk` (слой `api`).
- * @param {unknown} id
- * @param {unknown} qty
- * @returns {unknown}
+ * @param {string | number} id
+ * @param {number} qty
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function buyItemBulk(id, qty) {
     const it = ITEMS[id];
@@ -48,9 +48,9 @@ export function buyItemBulk(id, qty) {
 
 /**
  * Функция `sellItem` (слой `api`).
- * @param {unknown} id
- * @param {unknown} qty
- * @returns {unknown}
+ * @param {string | number} id
+ * @param {number} qty
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function sellItem(id, qty) {
     const actual = Math.min(countItem(id), qty);
@@ -65,8 +65,8 @@ export function sellItem(id, qty) {
 
 /**
  * Функция `buyGemOffer` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function buyGemOffer(id) {
     const off = GEM_OFFERS.find(x => x.id === id);
@@ -136,8 +136,8 @@ export function buyGemOffer(id) {
 
 /**
  * Функция `buyItem` (слой `api`).
- * @param {unknown} id
- * @returns {unknown}
+ * @param {string | number} id
+ * @returns {import("../../../ts/screen_contracts.js").ShopOffer | unknown}
  */
 export function buyItem(id) {
     const it = ITEMS[id];

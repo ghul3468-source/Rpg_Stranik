@@ -3,9 +3,11 @@
  * @module esm/modules/inventory/render
  */
 
+import { escapeHtml } from "../../sanitize.js";
+
 /**
  * Функция `renderInventory` (слой `render`).
- * @returns {unknown}
+ * @returns {import("../../../ts/screen_contracts.js").InventoryEntry | unknown}
  */
 export function renderInventory() {
     const g = document.getElementById('inventory-slots'), e = document.getElementById('inventory-empty');
