@@ -10,6 +10,18 @@ import re
 from flask import Blueprint, request, jsonify, session
 from backend.db import get_db, hash_pw, check_pw
 
+
+def _validate_strong_password(pw: str):
+    if not isinstance(pw, str) or len(pw) < 8:
+        return 'Пароль должен содержать минимум 8 символов'
+    if not any(c.isupper() for c in pw):
+        return 'Пароль должен содержать хотя бы 1 заглавную букву'
+    if not any(c.islower() for c in pw):
+        return 'Пароль должен содержать хотя бы 1 строчную букву'
+    if not any(c.isdigit() for c in pw):
+        return 'Пароль должен содержать хотя бы 1 цифру'
+    return None
+
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
 def make_auth_token(uid):
