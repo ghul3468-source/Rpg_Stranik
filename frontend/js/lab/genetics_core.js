@@ -1,3 +1,7 @@
+/**
+ * Функция `getOrderedRanksList`.
+ * @returns {any}
+ */
 function getOrderedRanksList() {
     if (typeof window !== 'undefined' && Array.isArray(window.RANKS_LIST) && window.RANKS_LIST.length) {
         return [...window.RANKS_LIST]
@@ -7,11 +11,19 @@ function getOrderedRanksList() {
     return typeof GENE_RANKS !== 'undefined' ? GENE_RANKS : ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
 }
 
+/**
+ * Функция `getLowestGameRank`.
+ * @returns {any}
+ */
 function getLowestGameRank() {
     const list = getOrderedRanksList();
     return list[0] || 'F';
 }
 
+/**
+ * Функция `getHighestGameRank`.
+ * @returns {any}
+ */
 function getHighestGameRank() {
     const list = getOrderedRanksList();
     return list[list.length - 1] || 'S';
@@ -37,6 +49,11 @@ const GENE_TYPES_POOL = [
     { id: 'double_cycle', name: 'Сверхскорость (2x цикл)', effect: 'double_tick', desc: 'Шанс сработать дважды за цикл' }
 ];
 
+/**
+ * Функция `getMemberGeneJobBonuses`.
+ * @param {any} mem
+ * @returns {any}
+ */
 function getMemberGeneJobBonuses(mem) {
     const res = { dropMult: 1.0, chanceBonus: 0, hungerSavePct: 0, doubleTickChance: 0, xpMult: 1.0 };
     if (!mem || !mem.genome || !Array.isArray(mem.genome.loci)) return res;
@@ -89,6 +106,10 @@ const GENE_LOCI_POOL = [
     { id: 'self_control', name: 'Самоконтроль', type: 'mind', stat: 'Воля' }
 ];
 
+/**
+ * Функция `syncAllMembersLoci`.
+ * @returns {any}
+ */
 function syncAllMembersLoci() {
     if (typeof State === 'undefined' || !State.labCrew || !Array.isArray(State.labCrew.members)) return;
     const pool = typeof GENE_LOCI_POOL !== 'undefined' ? GENE_LOCI_POOL : [];
@@ -128,6 +149,11 @@ function syncAllMembersLoci() {
     if (changed && typeof saveState === 'function') saveState();
 }
 
+/**
+ * Функция `rollGeneRank`.
+ * @param {any} maxCap
+ * @returns {any}
+ */
 function rollGeneRank(maxCap = 'S') {
     const capIdx = GENE_RANKS.indexOf(maxCap);
     const pool = GENE_RANKS.slice(0, capIdx >= 0 ? capIdx + 1 : 7);
@@ -140,6 +166,12 @@ function rollGeneRank(maxCap = 'S') {
     return 'F';
 }
 
+/**
+ * Функция `resolveLocusExpression`.
+ * @param {any} a1
+ * @param {any} a2
+ * @returns {any}
+ */
 function resolveLocusExpression(a1, a2) {
     const i1 = GENE_RANKS.indexOf(a1), i2 = GENE_RANKS.indexOf(a2);
     const diff = Math.abs(i1 - i2);
@@ -149,6 +181,11 @@ function resolveLocusExpression(a1, a2) {
     return { active: high, hidden: low, mode: 'Кодоминирование (-20%)', mult: 1.6 };
 }
 
+/**
+ * Функция `generateInitialGenome`.
+ * @param {any} rank
+ * @returns {any}
+ */
 function generateInitialGenome(rank) {
     const r = (rank || getLowestGameRank()).toUpperCase();
     const loci = (typeof GENE_LOCI_POOL !== 'undefined' ? GENE_LOCI_POOL : []).map(l => {
@@ -177,6 +214,12 @@ function generateInitialGenome(rank) {
     };
 }
 
+/**
+ * Функция `breedGenomes`.
+ * @param {any} g1
+ * @param {any} g2
+ * @returns {any}
+ */
 function breedGenomes(g1, g2) {
     const childLoci = GENE_LOCI_POOL.map((loc, idx) => {
         const p1 = g1.loci[idx], p2 = g2.loci[idx];

@@ -1,0 +1,3 @@
+/** Единая точка входа подмодулей map. */
+export { renderArchitectMenuHtml, renderCurrentLocationPanel, updateMainScreenContext, renderMap } from "./map_render.js";
+export { handleForgeMasterContract, isPlayerResting, stopHutRest, startHutRestLoop, toggleHutRest, switchArchitectSubTab, getBuildingsMap, hasBuilt, getBuiltGardenBedsCount, hasHomeWorkbenchBuilt, getHomeWorkbenchLevel, getHomeEnchanterLevel, hasHomeForgeBuilt, getHearthRestBonus, constructBuilding, ensurePlayerLocation, getAllMapLocations, getDefaultLocRank, setMapCategoryFilter, travelToLocation, restAtCurrentHub, getLocalNpcQuestStatus, talkToLocalNpc, goToLocation, syncRestLockOverlay } from "./map_actions.js";

@@ -1,6 +1,10 @@
 let pendingGardenSlot = null;
 const GARDEN_UNLOCK_LEVELS = new Array(1, 4, 8);
 
+/**
+ * Функция `ensureGardenState`.
+ * @returns {any}
+ */
 function ensureGardenState() {
     const builtBeds = typeof getBuiltGardenBedsCount === 'function' ? getBuiltGardenBedsCount() : 0;
     if (!Array.isArray(State.garden)) State.garden = [];
@@ -15,6 +19,10 @@ function ensureGardenState() {
     }
 }
 
+/**
+ * Функция `openSeedShopSheet`.
+ * @returns {any}
+ */
 function openSeedShopSheet() {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
     if (curLocId !== 'kingdom_market') {
@@ -50,6 +58,10 @@ function openSeedShopSheet() {
     sh.classList.add('open');
 }
 
+/**
+ * Функция `closeSeedShopSheet`.
+ * @returns {any}
+ */
 function closeSeedShopSheet() {
     const ov = document.getElementById('seedShopOverlay');
     const sh = document.getElementById('seedShopSheet');
@@ -57,6 +69,13 @@ function closeSeedShopSheet() {
     if (sh) sh.classList.remove('open');
 }
 
+/**
+ * Функция `buySeedItem`.
+ * @param {any} seedId
+ * @param {any} price
+ * @param {any} qty
+ * @returns {any}
+ */
 function buySeedItem(seedId, price, qty) {
     const count = qty || 1;
     const total = price * count;
@@ -77,6 +96,10 @@ function buySeedItem(seedId, price, qty) {
     showToast('Куплено: ' + it.name + (count > 1 ? ' x' + count : ''));
 }
 
+/**
+ * Функция `renderSeedShopBody`.
+ * @returns {any}
+ */
 function renderSeedShopBody() {
     const body = document.getElementById('seed-shop-body');
     const balEl = document.getElementById('seed-shop-balance');
@@ -130,6 +153,11 @@ function renderSeedShopBody() {
         '<p class="hint-text" style="margin-top:8px;">Гибридные семена можно вывести только путём селекции в Лаборатории.</p>';
 }
 
+/**
+ * Функция `startPlantingFromGarden`.
+ * @param {any} slotIdx
+ * @returns {any}
+ */
 function startPlantingFromGarden(slotIdx) {
     ensureGardenState();
     const reqLvl = GARDEN_UNLOCK_LEVELS[slotIdx] || 1;
@@ -154,11 +182,20 @@ function startPlantingFromGarden(slotIdx) {
     }, 120);
 }
 
+/**
+ * Функция `cancelPendingPlanting`.
+ * @returns {any}
+ */
 function cancelPendingPlanting() {
     pendingGardenSlot = null;
     if (typeof renderInventory === 'function') renderInventory();
 }
 
+/**
+ * Функция `plantSeedFromInventory`.
+ * @param {any} seedItemId
+ * @returns {any}
+ */
 function plantSeedFromInventory(seedItemId) {
     if (pendingGardenSlot === null) return false;
     const plant = GARDEN_PLANTS.find(p => p.seed === seedItemId);
@@ -183,6 +220,11 @@ function plantSeedFromInventory(seedItemId) {
     return true;
 }
 
+/**
+ * Функция `harvestSlot`.
+ * @param {any} slotIdx
+ * @returns {any}
+ */
 function harvestSlot(slotIdx) {
     ensureGardenState();
     const s = State.garden[slotIdx];
@@ -206,6 +248,10 @@ function harvestSlot(slotIdx) {
     renderGarden();
 }
 
+/**
+ * Функция `renderGarden`.
+ * @returns {any}
+ */
 function renderGarden() {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
     if (curLocId !== 'home_hut') {

@@ -7,11 +7,21 @@
 let marketSellCat = 'all';
 let marketSellQuery = '';
 
+/**
+ * Функция `setMarketSellCat`.
+ * @param {any} cat
+ * @returns {any}
+ */
 function setMarketSellCat(cat) {
     marketSellCat = cat;
     renderShop();
 }
 
+/**
+ * Функция `setMarketSellQuery`.
+ * @param {any} q
+ * @returns {any}
+ */
 function setMarketSellQuery(q) {
     marketSellQuery = (q || '').trim().toLowerCase();
     renderShop();
@@ -19,6 +29,11 @@ function setMarketSellQuery(q) {
 
 let activeMerchantMode = 'buy';
 
+/**
+ * Функция `openSpecificShop`.
+ * @param {any} mode
+ * @returns {any}
+ */
 function openSpecificShop(mode) {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
     if (curLocId !== 'kingdom_market' && curLocId !== 'secret_lab' && !(mode === 'forge_sell' && curLocId === 'city_forge')) {
@@ -50,10 +65,31 @@ let GEM_OFFERS = [
     { id: 'gem_gene_box', tag: 'БИО · A', name: 'Контейнер редких генов', desc: '+2 каждого гена, +2 катализатора и +10 очк. лаб.', price: 30, effect: 'bio_pack', val: 2 }
 ];
 
+/**
+ * Функция `switchShopTab`.
+ * @param {any} tab
+ * @returns {any}
+ */
 function switchShopTab(tab) { shopTab = tab; renderShop(); }
+/**
+ * Функция `switchShopSubCat`.
+ * @param {any} cat
+ * @returns {any}
+ */
 function switchShopSubCat(cat) { shopSubCat = cat; renderShop(); }
+/**
+ * Функция `getSellPrice`.
+ * @param {any} it
+ * @returns {any}
+ */
 function getSellPrice(it) { return typeof GameMath !== 'undefined' ? GameMath.getSellPrice(it, activeMerchantMode) : Math.max(1, Math.floor((it.price || 10) * 0.6)); }
 
+/**
+ * Функция `buyItemBulk`.
+ * @param {any} id
+ * @param {any} qty
+ * @returns {any}
+ */
 function buyItemBulk(id, qty) {
     const it = ITEMS[id];
     if (!it || !it.price || it.price <= 0) return;
@@ -64,6 +100,10 @@ function buyItemBulk(id, qty) {
     if (qty > 1) showToast('Куплено: ' + it.name + ' x' + qty);
 }
 
+/**
+ * Функция `renderShop`.
+ * @returns {any}
+ */
 function renderShop() {
     const list = document.getElementById('shop-items-list');
     if (!list) return;
@@ -229,6 +269,12 @@ if (shopSubCat === 'all') {
     list.innerHTML = (showTabs ? tabsHtml : '') + (showSubFilters ? subFilterHtml : '') + (coinCards || '<p class="hint-text">На этом прилавке пока пусто</p>');
 }
 
+/**
+ * Функция `sellItem`.
+ * @param {any} id
+ * @param {any} qty
+ * @returns {any}
+ */
 function sellItem(id, qty) {
     const actual = Math.min(countItem(id), qty);
     if (actual <= 0) return;
@@ -240,6 +286,11 @@ function sellItem(id, qty) {
     showToast('Продано: +' + gain + ' монет');
 }
 
+/**
+ * Функция `buyGemOffer`.
+ * @param {any} id
+ * @returns {any}
+ */
 function buyGemOffer(id) {
     const off = GEM_OFFERS.find(x => x.id === id);
     if (!off) return;
@@ -306,6 +357,11 @@ function buyGemOffer(id) {
     saveState(); updateAllUI(); renderShop();
 }
 
+/**
+ * Функция `buyItem`.
+ * @param {any} id
+ * @returns {any}
+ */
 function buyItem(id) {
     const it = ITEMS[id];
     if (!it || !it.price || it.price <= 0) return;
@@ -323,6 +379,10 @@ function buyItem(id) {
     if (typeof renderShop === 'function') renderShop();
 }
 
+/**
+ * Функция `openShopSheet`.
+ * @returns {any}
+ */
 function openShopSheet() {
     const _sh = document.getElementById('shopSheet');
     const _ov = document.getElementById('shopOverlay') || document.querySelector('.sheet-overlay');
@@ -337,6 +397,10 @@ function openShopSheet() {
     document.getElementById('shopSheet').classList.add('open');
 }
 
+/**
+ * Функция `closeShopSheet`.
+ * @returns {any}
+ */
 function closeShopSheet() {
     document.getElementById('shopOverlay').classList.remove('active');
     document.getElementById('shopSheet').classList.remove('open');

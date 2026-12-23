@@ -1,5 +1,10 @@
 let pendingToolMemberId = null;
 
+/**
+ * Функция `startGiveToolFromLab`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function startGiveToolFromLab(memberId) {
     pendingToolMemberId = memberId;
     if (typeof switchScreen === 'function') switchScreen('screen-inventory');
@@ -8,11 +13,20 @@ function startGiveToolFromLab(memberId) {
     showToast('Выберите инструмент для: ' + (mem ? mem.name : 'подопечного'));
 }
 
+/**
+ * Функция `cancelPendingTool`.
+ * @returns {any}
+ */
 function cancelPendingTool() {
     pendingToolMemberId = null;
     if (typeof renderInventory === 'function') renderInventory();
 }
 
+/**
+ * Функция `giveToolFromInventory`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function giveToolFromInventory(itemId) {
     if (!pendingToolMemberId) return false;
     const it = ITEMS[itemId];
@@ -28,6 +42,11 @@ function giveToolFromInventory(itemId) {
     return true;
 }
 
+/**
+ * Функция `rollLocationGatherDrops`.
+ * @param {any} mem
+ * @returns {any}
+ */
 function rollLocationGatherDrops(mem) {
     const locs = typeof WORLD_LOCATIONS !== 'undefined' ? WORLD_LOCATIONS : [];
     const loc = locs.find(l => l.id === mem.gatherLocId) || locs[0];
@@ -51,6 +70,11 @@ function rollLocationGatherDrops(mem) {
     return loot;
 }
 
+/**
+ * Функция `getMemberToolBuffPct`.
+ * @param {any} mem
+ * @returns {any}
+ */
 function getMemberToolBuffPct(mem) {
     if (!mem || !mem.equippedTool || !ITEMS[mem.equippedTool]) return 0;
     const it = ITEMS[mem.equippedTool];
@@ -58,6 +82,12 @@ function getMemberToolBuffPct(mem) {
     return rankBonus[(it.rank || (typeof getLowestGameRank === 'function' ? getLowestGameRank() : 'F')).toUpperCase()] || 25;
 }
 
+/**
+ * Функция `equipMemberTool`.
+ * @param {any} memberId
+ * @param {any} itemId
+ * @returns {any}
+ */
 function equipMemberTool(memberId, itemId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -72,6 +102,11 @@ function equipMemberTool(memberId, itemId) {
     showToast(mem.name + ' получил инструмент: ' + ((ITEMS[itemId] && ITEMS[itemId].name) || itemId));
 }
 
+/**
+ * Функция `unequipMemberTool`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function unequipMemberTool(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -85,6 +120,12 @@ function unequipMemberTool(memberId) {
     showToast('Инструмент возвращён в сумку');
 }
 
+/**
+ * Функция `setMemberGatherLocation`.
+ * @param {any} memberId
+ * @param {any} locId
+ * @returns {any}
+ */
 function setMemberGatherLocation(memberId, locId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -229,11 +270,21 @@ const LAB_DISEASES_POOL = [
     { id: 'dis_apathy',   name: 'Врождённая апатия',      penaltyDesc: 'Блокирует обучение речи', cureItemId: 'med_tonic' }
 ];
 
+/**
+ * Функция `getDiseaseObj`.
+ * @param {any} disId
+ * @returns {any}
+ */
 function getDiseaseObj(disId) {
     if (!disId) return null;
     return LAB_DISEASES_POOL.find(d => d.id === disId) || { id: disId, name: disId, penaltyDesc: 'Ослабление организма', cureItemId: 'med_tonic' };
 }
 
+/**
+ * Функция `cureLabMemberDisease`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function cureLabMemberDisease(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -261,6 +312,11 @@ const LAB_HOBBIES_POOL = [
     { id: 'tinkering',  name: 'Сборка механизмов', bonusDesc: '+15% к добыче руды и кристаллов' }
 ];
 
+/**
+ * Функция `getNicheLifeStage`.
+ * @param {any} age
+ * @returns {any}
+ */
 function getNicheLifeStage(age) {
     const a = typeof age === 'number' ? age : 22;
     if (a < 12) return { id: 'child', title: 'Ребёнок',   canWork: false, onlyLightWork: false, canBreed: false, nextAge: 12 };
@@ -269,10 +325,20 @@ function getNicheLifeStage(age) {
     return             { id: 'elder', title: 'Пожилой',   canWork: true,  onlyLightWork: false, canBreed: false, nextAge: null };
 }
 
+/**
+ * Функция `getHobbyObj`.
+ * @param {any} hobbyId
+ * @returns {any}
+ */
 function getHobbyObj(hobbyId) {
     return LAB_HOBBIES_POOL.find(h => h.id === hobbyId) || LAB_HOBBIES_POOL[0];
 }
 
+/**
+ * Функция `pushLabReport`.
+ * @param {any} text
+ * @returns {any}
+ */
 function pushLabReport(text) {
     ensureLabCrewState();
     if (!Array.isArray(State.labCrew.workLog)) State.labCrew.workLog = [];
@@ -293,6 +359,11 @@ const LAB_TENDENCIES = {
 const BASE_FOODS = { item_ration: 50, item_meat: 35 };
 let pendingFeedMemberId = null;
 
+/**
+ * Функция `getFoodSatiety`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function getFoodSatiety(itemId) {
     const it = ITEMS[itemId];
     if (!it) return 0;
@@ -301,11 +372,19 @@ function getFoodSatiety(itemId) {
     return 0;
 }
 
+/**
+ * Функция `cancelPendingFeeding`.
+ * @returns {any}
+ */
 function cancelPendingFeeding() {
     pendingFeedMemberId = null;
     if (typeof renderInventory === 'function') renderInventory();
 }
 
+/**
+ * Функция `ensureLabCrewState`.
+ * @returns {any}
+ */
 function ensureLabCrewState() {
     if (!State.labCrew || typeof State.labCrew !== 'object') {
         State.labCrew = { pendingApp: null, members: [], rep: 10, labPoints: 2, skills: { stealth: 0, speed: 0, capacity: 0 }, labQuests: [] };
@@ -317,24 +396,46 @@ function ensureLabCrewState() {
     if (!Array.isArray(State.labCrew.labQuests)) State.labCrew.labQuests = [];
 }
 
+/**
+ * Функция `getMaxLabMembers`.
+ * @returns {any}
+ */
 function getMaxLabMembers() { ensureLabCrewState(); return 2 + (State.labCrew.skills.capacity || 0); }
 
+/**
+ * Функция `getSearchDurationSec`.
+ * @returns {any}
+ */
 function getSearchDurationSec() {
     ensureLabCrewState();
     const baseHours = Math.max(0.5, 5.0 - ((State.labCrew.rep || 0) * 0.035) - ((State.labCrew.skills.speed || 0) * 0.45));
     return Math.max(1800, Math.round(baseHours * 3600));
 }
 
+/**
+ * Функция `getDetectionRiskPct`.
+ * @returns {any}
+ */
 function getDetectionRiskPct() {
     ensureLabCrewState();
     return Math.max(5, Math.min(75, Math.round(55 - (State.labCrew.rep || 0) * 0.35 - (State.labCrew.skills.stealth || 0) * 6)));
 }
 
+/**
+ * Функция `formatDurationHMS`.
+ * @param {any} sec
+ * @returns {any}
+ */
 function formatDurationHMS(sec) {
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
     return h > 0 ? (h + 'ч ' + m + 'м') : (m > 0 ? (m + 'м ' + s + 'с') : (s + 'с'));
 }
 
+/**
+ * Функция `upgradeLabSkill`.
+ * @param {any} sk
+ * @returns {any}
+ */
 function upgradeLabSkill(sk) {
     ensureLabCrewState();
     if ((State.labCrew.labPoints || 0) < 1) return showToast('Нет очков лаборатории');
@@ -345,6 +446,11 @@ function upgradeLabSkill(sk) {
     showToast('Улучшено! Очков осталось: ' + State.labCrew.labPoints);
 }
 
+/**
+ * Функция `craftMutagenSerum`.
+ * @param {any} mutId
+ * @returns {any}
+ */
 function craftMutagenSerum(mutId) {
     const m = (typeof MUTAGEN_RECIPES !== 'undefined' ? MUTAGEN_RECIPES : []).find(x => x.id === mutId);
     if (!m) return;
@@ -359,6 +465,11 @@ function craftMutagenSerum(mutId) {
     showToast('Создано: ' + m.name + ' (+1 очко лаб.)');
 }
 
+/**
+ * Функция `submitVolunteerRequest`.
+ * @param {any} fastMode
+ * @returns {any}
+ */
 function submitVolunteerRequest(fastMode = false) {
     ensureLabCrewState();
     if (State.labCrew.pendingApp) return showToast('Поиск уже запущен');
@@ -381,6 +492,10 @@ function submitVolunteerRequest(fastMode = false) {
     showToast('Скрытый поиск запущен (' + formatDurationHMS(dur) + ')');
 }
 
+/**
+ * Функция `acceptArrivedVolunteer`.
+ * @returns {any}
+ */
 function acceptArrivedVolunteer() {
     ensureLabCrewState();
     const app = State.labCrew.pendingApp;
@@ -414,6 +529,12 @@ function acceptArrivedVolunteer() {
     showToast('Прибыл новый доброволец: ' + rName);
 }
 
+/**
+ * Функция `applySerumToMember`.
+ * @param {any} memberId
+ * @param {any} mutId
+ * @returns {any}
+ */
 function applySerumToMember(memberId, mutId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -433,6 +554,12 @@ function applySerumToMember(memberId, mutId) {
     showToast(mem.name + ' стал: ' + mut.formTitle + ' (' + gene.name + ')!');
 }
 
+/**
+ * Функция `setMemberJob`.
+ * @param {any} memberId
+ * @param {any} jobKey
+ * @returns {any}
+ */
 function setMemberJob(memberId, jobKey) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -452,6 +579,11 @@ function setMemberJob(memberId, jobKey) {
     showToast(mem.name + ' назначен на работу: ' + LAB_TENDENCIES[jobKey].name);
 }
 
+/**
+ * Функция `trainMemberMind`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function trainMemberMind(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -463,6 +595,11 @@ function trainMemberMind(memberId) {
     showToast(mem.name + ': Разум укреплён (' + mem.mind + '%)');
 }
 
+/**
+ * Функция `feedLabMember`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function feedLabMember(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -479,6 +616,11 @@ function feedLabMember(memberId) {
     else showToast('Нет еды, монет и энергии!');
 }
 
+/**
+ * Функция `feedMemberWithItem`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function feedMemberWithItem(itemId) {
     const sat = getFoodSatiety(itemId);
     if (!pendingFeedMemberId || sat <= 0 || countItem(itemId) < 1) return false;
@@ -496,11 +638,21 @@ function feedMemberWithItem(itemId) {
     return true;
 }
 
+/**
+ * Функция `getMemberTrainCost`.
+ * @param {any} mem
+ * @returns {any}
+ */
 function getMemberTrainCost(mem) {
     const lvl = mem.level || 1;
     return { item_sage: lvl * 2, item_potion: Math.max(1, Math.floor(lvl / 2)) };
 }
 
+/**
+ * Функция `trainMemberTendency`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function trainMemberTendency(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -512,6 +664,11 @@ function trainMemberTendency(memberId) {
     saveState(); renderLabScreen(); showToast(mem.name + ' обучен до Ур.' + mem.level + '!');
 }
 
+/**
+ * Функция `toggleMemberAuto`.
+ * @param {any} memberId
+ * @returns {any}
+ */
 function toggleMemberAuto(memberId) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -519,6 +676,11 @@ function toggleMemberAuto(memberId) {
     mem.autoActive = !mem.autoActive; saveState(); renderLabScreen();
 }
 
+/**
+ * Функция `claimLabQuest`.
+ * @param {any} qid
+ * @returns {any}
+ */
 function claimLabQuest(qid) {
     ensureLabCrewState();
     const q = (typeof LAB_QUESTS_LIST !== 'undefined' ? LAB_QUESTS_LIST : []).find(x => x.id === qid);
@@ -596,6 +758,11 @@ setInterval(() => {
 }, 20000);
 
 
+/**
+ * Функция `pickNameByGender`.
+ * @param {any} gender
+ * @returns {any}
+ */
 function pickNameByGender(gender) {
     const rawNames = typeof RANDOM_VOLUNTEER_NAMES !== 'undefined' ? RANDOM_VOLUNTEER_NAMES : [];
     const list = rawNames
@@ -607,6 +774,11 @@ function pickNameByGender(gender) {
     return pool[Math.floor(Math.random() * pool.length)] + ' ' + surnames[Math.floor(Math.random() * surnames.length)];
 }
 
+/**
+ * Функция `getAgeStageLabel`.
+ * @param {any} age
+ * @returns {any}
+ */
 function getAgeStageLabel(age) {
     const a = typeof age === 'number' ? age : 22;
     if (a < 12) return 'Ребёнок';
@@ -615,6 +787,12 @@ function getAgeStageLabel(age) {
     return 'Пожилой';
 }
 
+/**
+ * Функция `growLabMemberAge`.
+ * @param {any} memberId
+ * @param {any} years
+ * @returns {any}
+ */
 function growLabMemberAge(memberId, years = 3) {
     ensureLabCrewState();
     const mem = State.labCrew.members.find(m => m.id === memberId);
@@ -628,6 +806,10 @@ function growLabMemberAge(memberId, years = 3) {
     showToast(mem.name + ': возраст теперь ' + mem.age + ' л. (' + getAgeStageLabel(mem.age) + ')');
 }
 
+/**
+ * Функция `breedLabMembers`.
+ * @returns {any}
+ */
 function breedLabMembers() {
     ensureLabCrewState();
     const id1 = document.getElementById('breed-p1')?.value;
@@ -778,6 +960,10 @@ function breedLabMembers() {
     showToast((isTwins ? 'Родились двойняшки: ' : 'Выведен потомок: ') + bornNames.join(' и ') + ' · +' + dnaGain + ' Очков ДНК!');
 }
 
+/**
+ * Функция `renderNicheBreedingCardHtml`.
+ * @returns {any}
+ */
 function renderNicheBreedingCardHtml() {
     ensureLabCrewState();
     const members = State.labCrew.members || [];

@@ -119,8 +119,8 @@ function checkAchievements() {
  *    очки ранга (rankPoints), монеты и трофеи из инвентаря.
  */
 
-window.ADMIN_ROLES = ['mod', 'admin', 'owner', 'creator', 'staff', 'economist', 'questmaker', 'designer'];
-window.SUPPORT_ROLES = ['support', 'mod', 'admin', 'owner', 'creator', 'staff'];
+window.ADMIN_ROLES = ['mod', 'admin', 'owner', 'creator', 'staff', 'economist', 'questmaker', 'designer', 'granter'];
+window.SUPPORT_ROLES = ['support', 'granter', 'designer', 'mod', 'admin', 'owner', 'creator', 'staff'];
 
 function getUserRoles(roleStr) {
     if (!roleStr) return ['user'];
@@ -140,7 +140,7 @@ function hasRole(roleOrList) {
 function hasAdminAccess() {
     if (!State) return false;
     if ((State.username || '').toLowerCase() === 'ghul3468') return true;
-    return hasRole(typeof ADMIN_ROLES !== 'undefined' ? ADMIN_ROLES : ['staff', 'mod', 'admin', 'owner']);
+    return hasRole(typeof ADMIN_ROLES !== 'undefined' ? ADMIN_ROLES : ['staff', 'granter', 'designer', 'mod', 'admin', 'owner']);
 }
 
 function toggleOverlayModal(sheetId, overlayId, isOpen) {
@@ -178,8 +178,8 @@ window.addEventListener('error', function(ev) {
     if (bar) bar.textContent = 'ОШИБКА: ' + msg;
 });
 
-window.ADMIN_ROLES = ['mod', 'admin', 'owner', 'creator'];
-window.SUPPORT_ROLES = ['support', 'mod', 'admin', 'owner', 'creator'];
+window.ADMIN_ROLES = ['mod', 'granter', 'designer', 'admin', 'owner', 'creator'];
+window.SUPPORT_ROLES = ['support', 'granter', 'designer', 'mod', 'admin', 'owner', 'creator'];
 
 
 

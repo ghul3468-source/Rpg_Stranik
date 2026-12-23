@@ -52,3 +52,4 @@ window.EquipmentLogic = {
         return { dropBonusPct, xpBonusPct };
     }
 };
+

@@ -1,10 +1,20 @@
 let mailCurrentTab = 'inbox';
 
+/**
+ * Функция `switchMailTab`.
+ * @param {any} tab
+ * @returns {any}
+ */
 function switchMailTab(tab) {
     mailCurrentTab = tab;
     renderMail();
 }
 
+/**
+ * Функция `formatMailBody`.
+ * @param {any} text
+ * @returns {any}
+ */
 function formatMailBody(text) {
     if (!text) return '';
     let h = esc(text);
@@ -17,6 +27,10 @@ function formatMailBody(text) {
     return h.replace(/\n/g, '<br>');
 }
 
+/**
+ * Функция `renderMail`.
+ * @returns {any}
+ */
 function renderMail() {
     const box = document.getElementById('mail-list');
     if (!box) return;
@@ -72,6 +86,11 @@ function renderMail() {
     box.innerHTML = tabsHtml + bulkBtnHtml + cardsHtml;
 }
 
+/**
+ * Функция `applyMailPayload`.
+ * @param {any} p
+ * @returns {any}
+ */
 function applyMailPayload(p) {
     if (!p) return;
     if (p.coins) State.user.coins += p.coins;
@@ -90,6 +109,11 @@ function applyMailPayload(p) {
     }
 }
 
+/**
+ * Функция `claimMail`.
+ * @param {any} mid
+ * @returns {any}
+ */
 async function claimMail(mid) {
     const res = await fetch('/api/mail/claim/' + mid, { method: 'POST', credentials: 'same-origin' });
     const d = await res.json();
@@ -110,6 +134,10 @@ async function claimMail(mid) {
     showToast('Награда получена и перенесена в архив');
 }
 
+/**
+ * Функция `claimAllMails`.
+ * @returns {any}
+ */
 async function claimAllMails() {
     const inbox = (State.mails || []).filter(m => !m.claimed);
     if (!inbox.length) return;
@@ -129,6 +157,10 @@ async function claimAllMails() {
     showToast('Забрано писем: ' + claimedCount);
 }
 
+/**
+ * Функция `clearMailArchive`.
+ * @returns {any}
+ */
 async function clearMailArchive() {
     if (!confirm('Удалить все прочитанные письма из архива?')) return;
     const res = await fetch('/api/mail/clear_archive', { method: 'POST', credentials: 'same-origin' });

@@ -1,3 +1,7 @@
+/**
+ * Функция `renderProfileHeader`.
+ * @returns {any}
+ */
 function renderProfileHeader() {
     const u = State.user;
     if (!u) return;
@@ -43,6 +47,11 @@ function renderProfileHeader() {
 
 let currentProfileTab = 'skills';
 
+/**
+ * Функция `switchProfileTab`.
+ * @param {any} tab
+ * @returns {any}
+ */
 function switchProfileTab(tab) {
     ['skills', 'stats', 'ach'].forEach(k => {
         const btn = document.getElementById('sl-tab-' + k);

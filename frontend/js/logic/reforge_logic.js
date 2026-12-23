@@ -125,3 +125,4 @@ window.ReforgeLogic = {
         return { coins, oreNeed: 1 };
     }
 };
+

@@ -1,3 +1,7 @@
+/**
+ * Функция `mountModularEditorTabs`.
+ * @returns {any}
+ */
 function mountModularEditorTabs() {
     const root = document.getElementById('adm-tab-edit');
     if (!root || document.getElementById('adm-edit-maintabs')) return;

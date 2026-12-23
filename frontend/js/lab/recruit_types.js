@@ -6,6 +6,10 @@ const RECRUIT_ARCHETYPES = [
     { id: 'scientist', name: 'Учёный-неудачник', freq: 5, rankCap: 'S', stats: { int: 5, str: 1, will: 4, loyal: 4 }, note: 'Редкий кандидат: даёт бонус к научным очкам и обучению.' }
 ];
 
+/**
+ * Функция `rollRecruitProfile`.
+ * @returns {any}
+ */
 function rollRecruitProfile() {
     const total = RECRUIT_ARCHETYPES.reduce((s, a) => s + a.freq, 0);
     let r = Math.random() * total, arch = RECRUIT_ARCHETYPES[0];

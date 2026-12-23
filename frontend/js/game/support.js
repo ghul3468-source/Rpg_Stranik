@@ -1,8 +1,24 @@
 
+/**
+ * Функция `_sharedRichText`.
+ * @param {any} txt
+ * @returns {any}
+ */
+function _sharedRichText(txt) {
+    if (typeof globalThis.formatChatRichText === 'function') {
+        return globalThis.formatChatRichText(txt);
+    }
+    return String(txt ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 let activeChatId = null;
 let replyTarget = null;
 let cachedMessages = [];
 
+/**
+ * Функция `renderSupport`.
+ * @returns {any}
+ */
 async function renderSupport() {
     if (activeChatId) return renderTicketChat(activeChatId);
     replyTarget = null;
@@ -24,11 +40,7 @@ async function renderSupport() {
         ? '<button class="btn-craft" style="background:#d9363e;color:#fff;box-shadow:none;margin-bottom:12px;" onclick="if(confirm(\'ВНИМАНИЕ! Это удалит ВСЕХ пользователей (включая ваш аккаунт) и ВСЕ стартовые ресурсы, локации, рецепты и постройки! Продолжить?\')) fetch(\'/api/support/reset_db\', {method:\'POST\'}).then(r=>r.json()).then(d=>{showToast(d.msg); setTimeout(()=>location.reload(), 1000);})">Очистить БД полностью</button>' 
         : '';
 
-    const adminChatCard = isAdminMember
-        ? '<div class="ticket-card" style="border:1px solid var(--accent);margin-bottom:12px;" onclick="openAdminChat()">' +
-          '<div><b style="color:var(--accent);">Чат администрации</b><p>Общий чат для владельца и сотрудников</p></div>' +
-          '<span class="ticket-status open">Войти</span></div>'
-        : '';
+    const adminChatCard = '';
 
     ticketsList.innerHTML = resetBtn + adminChatCard +
         '<div class="craft-card">' +
@@ -48,6 +60,10 @@ async function renderSupport() {
                 '</span></div>').join(''));
 }
 
+/**
+ * Функция `openAdminChat`.
+ * @returns {any}
+ */
 async function openAdminChat() {
     const res = await Api.get('/api/support/admin_chat');
     const d = await res.json();
@@ -55,6 +71,10 @@ async function openAdminChat() {
     else showToast(d.msg || 'Нет доступа');
 }
 
+/**
+ * Функция `createNewTicket`.
+ * @returns {any}
+ */
 async function createNewTicket() {
     const subject = document.getElementById('sup-subj').value.trim();
     const message = document.getElementById('sup-msg').value.trim();
@@ -65,9 +85,23 @@ async function createNewTicket() {
     renderSupport();
 }
 
+/**
+ * Функция `openTicketChat`.
+ * @param {any} id
+ * @returns {any}
+ */
 function openTicketChat(id) { activeChatId = id; replyTarget = null; renderSupport(); }
+/**
+ * Функция `closeChatView`.
+ * @returns {any}
+ */
 function closeChatView() { activeChatId = null; replyTarget = null; renderSupport(); }
 
+/**
+ * Функция `setReplyMessage`.
+ * @param {any} msgId
+ * @returns {any}
+ */
 function setReplyMessage(msgId) {
     const m = cachedMessages.find(x => x.id === msgId);
     if (!m) return;
@@ -77,8 +111,16 @@ function setReplyMessage(msgId) {
     if (inp) inp.focus();
 }
 
+/**
+ * Функция `clearReplyMessage`.
+ * @returns {any}
+ */
 function clearReplyMessage() { replyTarget = null; renderReplyBar(); }
 
+/**
+ * Функция `renderReplyBar`.
+ * @returns {any}
+ */
 function renderReplyBar() {
     let bar = document.getElementById('chat-reply-bar');
     const row = document.querySelector('#support-chat-view .chat-input-row');
@@ -97,6 +139,11 @@ function renderReplyBar() {
         '<button style="background:none;border:none;color:var(--text-muted);font-size:16px;font-weight:700;cursor:pointer;padding:2px 6px;" onclick="clearReplyMessage()">×</button>';
 }
 
+/**
+ * Функция `renderTicketChat`.
+ * @param {any} tid
+ * @returns {any}
+ */
 async function renderTicketChat(tid) {
     const chatView = document.getElementById('support-chat-view');
     const listView = document.getElementById('support-list-view');
@@ -162,6 +209,10 @@ async function renderTicketChat(tid) {
     container.scrollTop = container.scrollHeight;
 }
 
+/**
+ * Функция `sendChatMessage`.
+ * @returns {any}
+ */
 async function sendChatMessage() {
     if (!activeChatId) return;
     const inp = document.getElementById('chat-input');
@@ -182,6 +233,10 @@ async function sendChatMessage() {
     renderTicketChat(activeChatId);
 }
 
+/**
+ * Функция `clearCurrentTicket`.
+ * @returns {any}
+ */
 async function clearCurrentTicket() {
     if (!activeChatId) return;
     if (!confirm('Удалить этот диалог полностью?')) return;
@@ -196,6 +251,10 @@ async function clearCurrentTicket() {
     }
 }
 
+/**
+ * Функция `closeCurrentTicket`.
+ * @returns {any}
+ */
 async function closeCurrentTicket() {
     if (!activeChatId) return;
     if (!confirm('Закрыть тикет?')) return;
@@ -203,6 +262,11 @@ async function closeCurrentTicket() {
     renderTicketChat(activeChatId);
 }
 
+/**
+ * Функция `parseMarkdownChat`.
+ * @param {any} text
+ * @returns {any}
+ */
 function parseMarkdownChat(text) {
     if (!text) return '';
     let html = esc(text);

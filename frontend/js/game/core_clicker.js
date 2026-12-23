@@ -10,15 +10,28 @@ function getClickEnergyCost() {
     const eff = (State.user.skills && State.user.skills.efficiency) || 0;
     return Math.max(0.5, +(GAME_CONFIG.clickEnergyCost - eff * 0.25).toFixed(2));
 }
+/**
+ * Функция `getClickXpGain`.
+ * @returns {any}
+ */
 function getClickXpGain() {
     const pwr = (State.user.skills && State.user.skills.corePower) || 0;
     return GAME_CONFIG.clickXp + pwr;
 }
+/**
+ * Функция `getRegenIntervalSec`.
+ * @returns {any}
+ */
 function getRegenIntervalSec() {
     const reg = (State.user.skills && State.user.skills.regen) || 0;
     return Math.max(4, 15 - reg);
 }
 
+/**
+ * Функция `clickCore`.
+ * @param {any} e
+ * @returns {any}
+ */
 function clickCore(e) {
     if (typeof isPlayerResting === 'function' && isPlayerResting()) return showToast('Вы отдыхаете у очага — сначала встаньте');
     const u = State.user;

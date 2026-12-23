@@ -3,6 +3,12 @@ let admGenSubTab = 'items';
 let quickItemsSearchQuery = '';
 let quickItemsShopFilter = 'all';
 
+/**
+ * Функция `switchAdmEditMainTab`.
+ * @param {any} tab
+ * @param {any} el
+ * @returns {any}
+ */
 function switchAdmEditMainTab(tab, el) {
     admEditMainTab = tab;
     document.querySelectorAll('#adm-edit-maintabs .tab').forEach(t => t.classList.remove('active'));
@@ -13,6 +19,12 @@ function switchAdmEditMainTab(tab, el) {
     if (lBox) lBox.style.display = (tab === 'lab') ? 'block' : 'none';
 }
 
+/**
+ * Функция `switchAdmGenSubTab`.
+ * @param {any} sub
+ * @param {any} el
+ * @returns {any}
+ */
 function switchAdmGenSubTab(sub, el) {
     admGenSubTab = sub;
     document.querySelectorAll('#adm-gen-subtabs .task-btn').forEach(b => b.classList.remove('active'));
@@ -23,11 +35,21 @@ function switchAdmGenSubTab(sub, el) {
     });
 }
 
+/**
+ * Функция `filterQuickItemsList`.
+ * @param {any} q
+ * @returns {any}
+ */
 function filterQuickItemsList(q) {
     quickItemsSearchQuery = (q || '').trim().toLowerCase();
     refreshQuickItemsListOnly();
 }
 
+/**
+ * Функция `setQuickItemsShopFilter`.
+ * @param {any} f
+ * @returns {any}
+ */
 function setQuickItemsShopFilter(f) {
     quickItemsShopFilter = f;
     const bar = document.getElementById('quick-items-filter-bar');
@@ -39,6 +61,11 @@ function setQuickItemsShopFilter(f) {
     refreshQuickItemsListOnly();
 }
 
+/**
+ * Функция `getItemAdminShopBadge`.
+ * @param {any} it
+ * @returns {any}
+ */
 function getItemAdminShopBadge(it) {
     const tag = (it.tag || '').toUpperCase();
     const isGems = it.currency === 'gems';
@@ -64,6 +91,12 @@ function getItemAdminShopBadge(it) {
     return { label: 'Магазин' + priceTxt, color: '#38bdf8', active: true, group: 'res' };
 }
 
+/**
+ * Функция `admSaveItemQuickSilent`.
+ * @param {any} itemId
+ * @param {any} patch
+ * @returns {any}
+ */
 async function admSaveItemQuickSilent(itemId, patch) {
     const it = ITEMS[itemId];
     if (!it) return;
@@ -85,6 +118,11 @@ async function admSaveItemQuickSilent(itemId, patch) {
     }
 }
 
+/**
+ * Функция `openQuickItemModal`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function openQuickItemModal(itemId) {
     const it = ITEMS[itemId];
     if (!it) return;
@@ -125,11 +163,20 @@ function openQuickItemModal(itemId) {
     modal.style.display = 'flex';
 }
 
+/**
+ * Функция `closeQuickPriceModal`.
+ * @returns {any}
+ */
 function closeQuickPriceModal() {
     const modal = document.getElementById('adm-quick-price-modal');
     if (modal) modal.style.display = 'none';
 }
 
+/**
+ * Функция `saveQuickItemModal`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function saveQuickItemModal(itemId) {
     const it = ITEMS[itemId];
     if (!it) return;
@@ -145,6 +192,10 @@ function saveQuickItemModal(itemId) {
     admSaveItemQuickSilent(itemId, { inShop, price, currency, gardenType, gardenRole: gardenType, inLab });
 }
 
+/**
+ * Функция `buildQuickItemsRowsHtml`.
+ * @returns {any}
+ */
 function buildQuickItemsRowsHtml() {
     const list = Object.values(ITEMS).filter(it => {
         if (!it || !it.id) return false;
@@ -178,6 +229,10 @@ function buildQuickItemsRowsHtml() {
     }).join('');
 }
 
+/**
+ * Функция `refreshQuickItemsListOnly`.
+ * @returns {any}
+ */
 function refreshQuickItemsListOnly() {
     const box = document.getElementById('quick-items-list-body');
     if (!box) return;
@@ -186,6 +241,10 @@ function refreshQuickItemsListOnly() {
     box.scrollTop = savedScroll;
 }
 
+/**
+ * Функция `renderQuickItemsMatrixHtml`.
+ * @returns {any}
+ */
 function renderQuickItemsMatrixHtml() {
     const filters = [
         { id: 'all',     label: 'Все' },
@@ -213,6 +272,12 @@ function renderQuickItemsMatrixHtml() {
     '</div>';
 }
 
+/**
+ * Функция `addBuildingMatRow`.
+ * @param {any} itemId
+ * @param {any} qty
+ * @returns {any}
+ */
 function addBuildingMatRow(itemId = '', qty = '') {
     const list = document.getElementById('ed-bld-mats-list');
     if (!list) return;
@@ -231,6 +296,11 @@ function addBuildingMatRow(itemId = '', qty = '') {
     list.appendChild(row);
 }
 
+/**
+ * Функция `loadBuildingToEditor`.
+ * @param {any} bId
+ * @returns {any}
+ */
 function loadBuildingToEditor(bId) {
     const bMap = typeof getBuildingsMap === 'function' ? getBuildingsMap() : {};
     const b = bMap[bId];
@@ -253,6 +323,10 @@ function loadBuildingToEditor(bId) {
     }
 }
 
+/**
+ * Функция `admSaveBuilding`.
+ * @returns {any}
+ */
 function admSaveBuilding() {
     const id = (document.getElementById('ed-bld-id')?.value || '').trim();
     if (!id) return showToast('Укажите ID постройки');
@@ -278,6 +352,10 @@ function admSaveBuilding() {
     admPost({ action: 'save_override', kind: 'buildings', key: id, data });
 }
 
+/**
+ * Функция `renderBuildingsEditorCardHtml`.
+ * @returns {any}
+ */
 function renderBuildingsEditorCardHtml() {
     const bMap = typeof getBuildingsMap === 'function' ? getBuildingsMap() : {};
     const iOpts = Object.values(ITEMS).map(i => '<option value="' + esc(i.id) + '">' + esc(i.name) + '</option>').join('');
@@ -327,6 +405,11 @@ function renderBuildingsEditorCardHtml() {
     '</div>';
 }
 
+/**
+ * Функция `loadAchievementToEditor`.
+ * @param {any} aId
+ * @returns {any}
+ */
 function loadAchievementToEditor(aId) {
     const aMap = typeof getAchievementsMap === 'function' ? getAchievementsMap() : {};
     const a = aMap[aId];
@@ -340,6 +423,10 @@ function loadAchievementToEditor(aId) {
     document.getElementById('ed-ach-desc').value = a.desc || '';
 }
 
+/**
+ * Функция `admSaveAchievement`.
+ * @returns {any}
+ */
 function admSaveAchievement() {
     const id = (document.getElementById('ed-ach-id')?.value || '').trim();
     if (!id) return showToast('Укажите ID ачивки');
@@ -355,6 +442,10 @@ function admSaveAchievement() {
     admPost({ action: 'save_override', kind: 'achievements', key: id, data });
 }
 
+/**
+ * Функция `renderAchievementsEditorCardHtml`.
+ * @returns {any}
+ */
 function renderAchievementsEditorCardHtml() {
     const aMap = typeof getAchievementsMap === 'function' ? getAchievementsMap() : {};
     return '<div class="craft-card" style="border:1px solid #f59e0b;">' +
@@ -387,6 +478,11 @@ function renderAchievementsEditorCardHtml() {
     '</div>';
 }
 
+/**
+ * Функция `loadModifierToEditor`.
+ * @param {any} modId
+ * @returns {any}
+ */
 function loadModifierToEditor(modId) {
     const mMap = typeof ReforgeLogic !== 'undefined' ? ReforgeLogic.getModifiersMap() : {};
     const m = mMap[modId];
@@ -401,6 +497,10 @@ function loadModifierToEditor(modId) {
     document.getElementById('ed-mod-desc').value = m.desc || '';
 }
 
+/**
+ * Функция `admSaveModifier`.
+ * @returns {any}
+ */
 function admSaveModifier() {
     const id = (document.getElementById('ed-mod-id')?.value || '').trim();
     if (!id) return showToast('Укажите ID зачарования');
@@ -417,6 +517,10 @@ function admSaveModifier() {
     admPost({ action: 'save_override', kind: 'modifiers', key: id, data });
 }
 
+/**
+ * Функция `renderEnchantmentsEditorCardHtml`.
+ * @returns {any}
+ */
 function renderEnchantmentsEditorCardHtml() {
     const mMap = typeof ReforgeLogic !== 'undefined' ? ReforgeLogic.getModifiersMap() : {};
     return '<div class="craft-card" style="border:1px solid #a855f7;">' +

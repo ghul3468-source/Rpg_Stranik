@@ -1,0 +1,116 @@
+/* Единая тема экрана «Поддержка» в стиле мессенджера администрации */
+#screen-support {
+    background: #09101f;
+    color: #e2e8f0;
+}
+
+#screen-support .ticket-card,
+#screen-support .craft-card {
+    border-radius: 14px;
+    border: 1px solid rgba(59, 130, 246, 0.38);
+    background: rgba(11, 18, 32, 0.9);
+    color: #f8fafc;
+}
+
+#screen-support .ticket-status {
+    font-size: 11px;
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    background: rgba(29, 78, 216, 0.22);
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+#screen-support #support-chat-view {
+    background: #09101f;
+}
+
+#screen-support #support-chat-view > div:first-child,
+#screen-support .chat-input-row {
+    background: #0c1528 !important;
+    border-color: rgba(51, 65, 85, 0.7) !important;
+}
+
+#screen-support .back-btn {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(51, 65, 85, 0.9) !important;
+    background: #070d1a !important;
+    color: #e2e8f0 !important;
+}
+
+#screen-support .sheet-close {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    background: rgba(127, 29, 29, 0.45);
+    color: #fca5a5;
+}
+
+#screen-support #chat-messages-container {
+    background: #09101f;
+    gap: 10px;
+}
+
+#screen-support #chat-messages-container .msg,
+#screen-support #chat-messages-container .chat-msg {
+    max-width: 76%;
+    padding: 9px 13px;
+    font-size: 13px;
+    line-height: 1.35;
+    border-radius: 16px 16px 16px 4px;
+    background: #111c33;
+    border: 1px solid rgba(51, 65, 85, 0.75);
+    color: #e2e8f0;
+}
+
+#screen-support #chat-messages-container .msg.mine,
+#screen-support #chat-messages-container .msg.me,
+#screen-support #chat-messages-container .chat-msg.mine,
+#screen-support #chat-messages-container .chat-msg.me {
+    align-self: flex-end;
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+    border-radius: 16px 16px 4px 16px;
+}
+
+#screen-support #chat-input,
+#screen-support #sup-subj,
+#screen-support .adm-input {
+    background: #070d1a;
+    color: #e2e8f0;
+    border: 1px solid rgba(51, 65, 85, 0.9);
+    border-radius: 14px;
+}
+
+#screen-support .btn-main {
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 20px;
+}
+/* FIX: support header vs groups bar */
+#screen-support #support-chat-view > div:first-child {
+    position: relative;
+    z-index: 20;
+}
+
+#screen-support [id*="group"],
+#screen-support [class*="group"],
+#screen-support #staff-groups-bar {
+    position: relative !important;
+    top: auto !important;
+    inset: auto !important;
+    z-index: 5 !important;
+    margin-top: 8px;
+}
+/* FIX: support top offset and hide staff groups */
+#screen-support {
+    box-sizing: border-box;
+    padding-top: 76px !important;
+}
+
+/* REMOVE: pinned bar */
+#sc-pin-bar, #sc-pin-drawer { display: none !important; }
+[data-action="pin"], [data-sc-action="pin"], .sc-pin-item { display: none !important; }

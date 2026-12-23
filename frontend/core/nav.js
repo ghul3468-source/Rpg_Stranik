@@ -63,7 +63,7 @@ function handleNav(targetId, navId) {
 
 function toggleMenu() {
     const _ab = document.getElementById('menu-admin-btn');
-    if (_ab && (['staff', 'mod', 'admin', 'owner', 'creator'].includes(State.role) || (State.username || '').toLowerCase() === 'ghul3468')) _ab.style.display = 'flex';
+    if (_ab && (['staff', 'granter', 'designer', 'mod', 'admin', 'owner', 'creator'].includes(State.role) || (State.username || '').toLowerCase() === 'ghul3468')) _ab.style.display = 'flex';
     document.getElementById('sideMenu').classList.toggle('open');
     document.getElementById('menuOverlay').classList.toggle('active');
 }

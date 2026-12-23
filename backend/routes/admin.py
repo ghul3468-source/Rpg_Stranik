@@ -9,11 +9,11 @@ from backend.db import get_db
 и сохранение серверных оверрайдов (баланс, предметы, квесты, лаборатория).
 """
 
-from backend.roles import ROLE_WEIGHTS, parse_roles, get_weight, can_manage, login_required, role_required
+from backend.roles import ROLE_WEIGHTS, ROLE_PERMISSIONS, has_permission, parse_roles, get_weight, can_manage, login_required, role_required
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
-ADMIN_ROLES = ("mod", "economist", "designer", "support", "staff")
-VALID_ROLES = ("player", "support", "designer", "economist", "mod", "staff")
+ADMIN_ROLES = ("mod", "economist", "designer", "support", "staff", "granter")
+VALID_ROLES = ("player", "support", "designer", "granter", "economist", "mod", "staff")
 
 @admin_bp.get("/data")
 @role_required(ADMIN_ROLES)
@@ -49,7 +49,7 @@ def admin_action():
         roles = parse_roles(me_u["role"])
 
         if act == "give_item":
-            if not any(r in ("mod", "staff") for r in roles):
+            if not any(r in ("mod", "granter", "staff") for r in roles):
                 return jsonify({"ok": False, "msg": "Только mod/staff"}), 403
             target_mode = d.get("target_mode", "selected")
             if target_mode == "all":
@@ -96,10 +96,10 @@ def admin_action():
         if act == "save_override":
             kind = d["kind"]
             if kind in ("quests", "daily_quests", "weekly_quests", "ranks", "lab_roles", "gem_offers", "genes", "npc_names", "mutagens"):
-                if not any(r in ("questmaker", "mod", "staff") for r in roles):
+                if not any(r in ("questmaker", "mod", "granter", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на квесты"}), 403
             else:
-                if not any(r in ("economist", "designer", "mod", "staff") for r in roles):
+                if not any(r in ("economist", "designer", "granter", "mod", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на редактирование"}), 403
             db.execute(
                 "INSERT OR REPLACE INTO game_overrides (kind, item_key, data_json, deleted) VALUES (?,?,?,0)",
@@ -110,10 +110,10 @@ def admin_action():
         if act == "delete_override":
             kind = d["kind"]
             if kind in ("quests", "daily_quests", "weekly_quests", "ranks", "lab_roles", "gem_offers", "genes", "npc_names", "mutagens"):
-                if not any(r in ("questmaker", "mod", "staff") for r in roles):
+                if not any(r in ("questmaker", "mod", "granter", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на квесты"}), 403
             else:
-                if not any(r in ("economist", "designer", "mod", "staff") for r in roles):
+                if not any(r in ("economist", "designer", "granter", "mod", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на редактирование"}), 403
             db.execute(
                 "INSERT OR REPLACE INTO game_overrides (kind, item_key, data_json, deleted) VALUES (?,?,'{}',1)",
@@ -135,12 +135,12 @@ def admin_action():
             if not can_manage(me_u, target):
                 return jsonify({"ok": False, "msg": "Недостаточный ранг"}), 403
             if act == "ban":
-                if not any(r in ("mod", "staff") for r in roles):
+                if not any(r in ("mod", "granter", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нужен mod/staff"}), 403
                 db.execute("UPDATE users SET banned=? WHERE id=?", (int(d["banned"]), tid))
                 return jsonify({"ok": True, "msg": "Обновлено"})
             if act == "role":
-                if not any(r in ("economist", "designer", "mod", "staff") for r in roles):
+                if not any(r in ("economist", "designer", "granter", "mod", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на редактирование"}), 403
                 raw_roles = d.get("roles") if isinstance(d.get("roles"), list) else [d.get("role")]
                 clean_roles = [r for r in raw_roles if r in VALID_ROLES and r != "player" and get_weight(r) < get_weight(me_u["role"])]
@@ -148,7 +148,7 @@ def admin_action():
                 db.execute("UPDATE users SET role=? WHERE id=?", (final_role, tid))
                 return jsonify({"ok": True, "msg": "Роли: " + final_role})
             if act == "delete":
-                if not any(r in ("economist", "designer", "mod", "staff") for r in roles):
+                if not any(r in ("economist", "designer", "granter", "mod", "staff") for r in roles):
                     return jsonify({"ok": False, "msg": "Нет прав на редактирование"}), 403
                 db.execute("DELETE FROM users WHERE id=?", (tid,))
                 # Пересчитываем ID для всех пользователей, чтобы заполнить дырки
@@ -162,3 +162,55 @@ def admin_action():
                 return jsonify({"ok": True, "msg": "Удалён"})
 
         return jsonify({"ok": False, "msg": "Неизвестное действие"})
+
+@admin_bp.route("/api/admin/permissions", methods=["GET"])
+@login_required
+def admin_my_permissions():
+    uid = session.get("uid")
+    with get_db() as db:
+        me_u = db.execute("SELECT id, username, role FROM users WHERE id=?", (uid,)).fetchone()
+    if not me_u:
+        return jsonify({"error": "Не авторизован"}), 401
+    perms = sorted({
+        p
+        for r in parse_roles(me_u["role"])
+        for p in ROLE_PERMISSIONS.get(r, set())
+    })
+    return jsonify({
+        "role": me_u["role"],
+        "permissions": perms,
+        "matrix": {k: sorted(v) for k, v in ROLE_PERMISSIONS.items()},
+    })
+
+
+@admin_bp.route("/api/admin/self-grant-items", methods=["POST"])
+@login_required
+def admin_self_grant_items():
+    """Выдача предметов исключительно на свой аккаунт (для роли `granter` и `staff`)."""
+    import json as _json
+    from datetime import datetime as _dt
+
+    uid = session.get("uid")
+    with get_db() as db:
+        me_u = db.execute("SELECT id, username, role FROM users WHERE id=?", (uid,)).fetchone()
+        if not me_u or not has_permission(me_u, "self_grant_items"):
+            return jsonify({"error": "Нет разрешения self_grant_items"}), 403
+        data = request.get_json(silent=True) or {}
+        items = data.get("items")
+        if not isinstance(items, list) or not items:
+            return jsonify({"error": "Передайте непустой список items"}), 400
+        # Игнорируем любой переданный user_id: получатель всегда только сам автор запроса (uid)
+        db.execute(
+            "INSERT INTO mails (user_id, sender, title, body, coins, gems, levels, points, items_json, created_at) "
+            "VALUES (?, ?, ?, ?, 0, 0, 0, 0, ?, ?)",
+            (
+                uid,
+                me_u["username"],
+                "Выдача предметов (granter)",
+                "Предметы выданы на собственный аккаунт.",
+                _json.dumps(items, ensure_ascii=False),
+                _dt.utcnow().isoformat(),
+            ),
+        )
+    return jsonify({"ok": True, "user_id": uid, "items_count": len(items)})
+

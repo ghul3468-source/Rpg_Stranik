@@ -1,16 +1,29 @@
 let alchemyTab = 'potions';
 
+/**
+ * Функция `openAlchemyScreen`.
+ * @returns {any}
+ */
 function openAlchemyScreen() {
     if ((State.user.level || 1) < 5) return showToast('Зельеварня откроется на 5 уровне');
     switchScreen('screen-alchemy');
     clearNavActive();
 }
 
+/**
+ * Функция `switchAlchemyTab`.
+ * @param {any} tab
+ * @returns {any}
+ */
 function switchAlchemyTab(tab) {
     alchemyTab = tab;
     renderAlchemyScreen();
 }
 
+/**
+ * Функция `renderAlchemyScreen`.
+ * @returns {any}
+ */
 function renderAlchemyScreen() {
     const box = document.getElementById('alchemy-screen-body');
     if (!box) return;

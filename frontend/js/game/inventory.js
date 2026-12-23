@@ -1,3 +1,8 @@
+/**
+ * Функция `getItemEffectsList`.
+ * @param {any} it
+ * @returns {any}
+ */
 function getItemEffectsList(it) {
     if (!it) return [];
     if (Array.isArray(it.effects) && it.effects.length > 0) {
@@ -12,6 +17,11 @@ function getItemEffectsList(it) {
     return [];
 }
 
+/**
+ * Функция `formatEffectLabel`.
+ * @param {any} ef
+ * @returns {any}
+ */
 function formatEffectLabel(ef) {
     const map = {
         energy: '+' + ef.value + ' энергии',
@@ -24,6 +34,10 @@ function formatEffectLabel(ef) {
     return map[ef.type] || ('+' + ef.value + ' ' + ef.type);
 }
 
+/**
+ * Функция `renderInventory`.
+ * @returns {any}
+ */
 function renderInventory() {
     const g = document.getElementById('inventory-slots'), e = document.getElementById('inventory-empty');
     if (!g) return; g.innerHTML = '';
@@ -201,12 +215,21 @@ function renderInventory() {
 
 let selectedInvItemId = null;
 
+/**
+ * Функция `closeItemDetails`.
+ * @returns {any}
+ */
 function closeItemDetails() {
     selectedInvItemId = null;
     document.querySelectorAll('.rpg-sys-panel').forEach(el => el.remove());
     document.querySelectorAll('.inv-slot.selected').forEach(el => el.classList.remove('selected'));
 }
 
+/**
+ * Функция `openItemDetails`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function openItemDetails(itemId) {
     if (typeof pendingSerumMemberId !== 'undefined' && pendingSerumMemberId !== null) {
     const mutList = typeof getMutagenRecipes === 'function' ? getMutagenRecipes() : (typeof MUTAGEN_RECIPES !== 'undefined' ? MUTAGEN_RECIPES : []);
@@ -319,6 +342,11 @@ function openItemDetails(itemId) {
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+/**
+ * Функция `useItem`.
+ * @param {any} id
+ * @returns {any}
+ */
 function useItem(id) {
     const it = ITEMS[id];
     const effects = getItemEffectsList(it);
@@ -357,6 +385,11 @@ function useItem(id) {
 }
 
 
+/**
+ * Функция `openChestItem`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function openChestItem(itemId) {
     const it = ITEMS[itemId];
     if (!it || !Array.isArray(it.chestLoot) || it.chestLoot.length === 0) return;
@@ -383,6 +416,11 @@ function openChestItem(itemId) {
 
 
 let pendingSerumItemId = null;
+/**
+ * Функция `startSerumInjectionFromInv`.
+ * @param {any} serumItemId
+ * @returns {any}
+ */
 function startSerumInjectionFromInv(serumItemId) {
     pendingSerumItemId = serumItemId;
     if (typeof switchLabTab === 'function') labTab = 'people';

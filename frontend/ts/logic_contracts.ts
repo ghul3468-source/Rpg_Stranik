@@ -1,34 +1,21 @@
+/** Базовый контракт модуля игровой логики с произвольными методами расчёта. */
+export type LogicModule = Record<string, (...args: any[]) => any>;
+
+/** Типизированный реестр ключевых модулей, доступных в приложении. */
+export interface GameLogicRegistry {
+    EquipmentLogic: LogicModule;
+    GameMath: LogicModule;
+    ProgressionLogic: LogicModule;
+    ReforgeLogic: LogicModule;
+    WorldLogic: LogicModule;
+}
+
 /**
- * Строгие TypeScript-контракты расчётных модулей (`js/logic/*`).
- * @module ts/logic_contracts
+ * Возвращает глобально инициализированный модуль логики по имени.
+ * @param name Ключ модуля в `GameLogicRegistry`.
  */
-import type { ItemTag, PlayerEquipment, PlayerStats, UserState } from "./game_types.js";
-
-/** Результат расчёта награды за клик или действие. */
-export interface ActionReward {
-    xp: number;
-    coins: number;
-    energyCost: number;
-    bonusItems?: Record<string, number>;
-}
-
-/** Параметры проверки экипировки предмета. */
-export interface EquipmentCheckInput {
-    itemId: string;
-    tag: ItemTag;
-    playerLevel: number;
-    equipment: PlayerEquipment;
-}
-
-/** Результат перековки снаряжения. */
-export interface ReforgeOutcome {
-    success: boolean;
-    itemId: string;
-    deltaStats: Partial<PlayerStats>;
-}
-
-/** Контракт чистых расчётных функций прогрессии. */
-export interface ProgressionCalculator {
-    getXpThreshold(level: number): number;
-    canLevelUp(state: Pick<UserState, "xp" | "xpThreshold">): boolean;
+export function getLogicModule<K extends keyof GameLogicRegistry>(
+    name: K
+): GameLogicRegistry[K] | undefined {
+    return (globalThis as unknown as Partial<GameLogicRegistry>)[name];
 }

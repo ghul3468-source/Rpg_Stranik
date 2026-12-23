@@ -1,3 +1,7 @@
+/**
+ * Функция `openAchievementsModal`.
+ * @returns {any}
+ */
 function openAchievementsModal() {
     let modal = document.getElementById('ach-modal-overlay');
     if (!modal) {
@@ -34,6 +38,10 @@ function openAchievementsModal() {
         '</div>';
 }
 
+/**
+ * Функция `openAchievementsModal`.
+ * @returns {any}
+ */
 function openAchievementsModal() {
     let modal = document.getElementById('ach-modal-overlay');
     if (!modal) {
@@ -70,6 +78,10 @@ function openAchievementsModal() {
         '</div>';
 }
 
+/**
+ * Функция `renderAchievementsInProfile`.
+ * @returns {any}
+ */
 function renderAchievementsInProfile() {
     const oldBottom = document.getElementById('profile-achievements-box');
     if (oldBottom) oldBottom.remove();
@@ -104,6 +116,12 @@ function renderAchievementsInProfile() {
         '</div>';
 }
 
+/**
+ * Функция `isItemValidForSlot`.
+ * @param {any} it
+ * @param {any} slotInfo
+ * @returns {any}
+ */
 function isItemValidForSlot(it, slotInfo) {
     if (!it || !slotInfo) return false;
     const tag = (it.tag || '').toUpperCase().trim();
@@ -121,6 +139,11 @@ function isItemValidForSlot(it, slotInfo) {
 
 let pendingEquipSlot = null;
 
+/**
+ * Функция `startEquipFromProfile`.
+ * @param {any} slotKey
+ * @returns {any}
+ */
 function startEquipFromProfile(slotKey) {
     const slotInfo = PLAYER_EQUIP_SLOTS.find(s => s.key === slotKey);
     if (!slotInfo) return;
@@ -138,11 +161,20 @@ function startEquipFromProfile(slotKey) {
     showToast('Выберите предмет для слота: ' + slotInfo.label);
 }
 
+/**
+ * Функция `cancelPendingEquip`.
+ * @returns {any}
+ */
 function cancelPendingEquip() {
     pendingEquipSlot = null;
     if (typeof renderInventory === 'function') renderInventory();
 }
 
+/**
+ * Функция `equipItemFromInventory`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function equipItemFromInventory(itemId) {
     if (!pendingEquipSlot) return false;
     const slotInfo = PLAYER_EQUIP_SLOTS.find(s => s.key === pendingEquipSlot);
@@ -168,18 +200,31 @@ const PLAYER_EQUIP_SLOTS = [
     { key: 'offhand',  label: 'Вторая рука',   tags: ['ОРУЖ', 'АРТЕФАКТ', 'ИНСТР', 'ИНСТРУМЕНТ', 'КРАФТ', 'ЩИТ'], unlockHint: 'Ранг E или Уровень 5' }
 ];
 
+/**
+ * Функция `isEquipSlotUnlocked`.
+ * @param {any} slotKey
+ * @returns {any}
+ */
 function isEquipSlotUnlocked(slotKey) {
     return typeof EquipmentLogic !== 'undefined' ? EquipmentLogic.isSlotUnlocked(slotKey) : true;
 }
 
 
 
+/**
+ * Функция `ensurePlayerEquipment`.
+ * @returns {any}
+ */
 function ensurePlayerEquipment() {
     if (!State.user.equipment || typeof State.user.equipment !== 'object') {
         State.user.equipment = { helmet: null, armor: null, pants: null, boots: null, tool: null, offhand: null };
     }
 }
 
+/**
+ * Функция `getPlayerEquipBonuses`.
+ * @returns {any}
+ */
 function getPlayerEquipBonuses() {
     ensurePlayerEquipment();
     if (typeof EquipmentLogic !== 'undefined') {
@@ -188,6 +233,12 @@ function getPlayerEquipBonuses() {
     return { dropBonusPct: 0, xpBonusPct: 0 };
 }
 
+/**
+ * Функция `equipPlayerItem`.
+ * @param {any} slotKey
+ * @param {any} itemId
+ * @returns {any}
+ */
 function equipPlayerItem(slotKey, itemId) {
     ensurePlayerEquipment();
     if (!itemId) return;
@@ -210,6 +261,11 @@ function equipPlayerItem(slotKey, itemId) {
     showToast('Экипировано: ' + ((ITEMS[itemId] && ITEMS[itemId].name) || itemId));
 }
 
+/**
+ * Функция `unequipPlayerItem`.
+ * @param {any} slotKey
+ * @returns {any}
+ */
 function unequipPlayerItem(slotKey) {
     ensurePlayerEquipment();
     const prev = State.user.equipment[slotKey];
@@ -222,6 +278,10 @@ function unequipPlayerItem(slotKey) {
     showToast('Снято в инвентарь: ' + ((ITEMS[prev] && ITEMS[prev].name) || prev));
 }
 
+/**
+ * Функция `renderEquipmentBoxInProfile`.
+ * @returns {any}
+ */
 function renderEquipmentBoxInProfile() {
     ensurePlayerEquipment();
     const anchor = document.getElementById('prof-rank-card') || document.getElementById('prof-level')?.closest('.stats-block');
@@ -274,6 +334,10 @@ function renderEquipmentBoxInProfile() {
         '<div style="display:flex;flex-direction:column;gap:6px;">' + slotsHtml + '</div>';
 }
 
+/**
+ * Функция `renderRankBoxInProfile`.
+ * @returns {any}
+ */
 function renderRankBoxInProfile() {
     setTimeout(() => { if (typeof renderEquipmentBoxInProfile === 'function') renderEquipmentBoxInProfile(); }, 0);
     ensureRankState();
@@ -329,6 +393,10 @@ function renderRankBoxInProfile() {
         '</button>';
 }
 
+/**
+ * Функция `renderProfile`.
+ * @returns {any}
+ */
 function renderProfile() {
     if (typeof renderProfileHeader === 'function') renderProfileHeader();
     setTimeout(() => { if (typeof renderAchievementsInProfile === 'function') renderAchievementsInProfile(); }, 0);
@@ -346,6 +414,11 @@ function renderProfile() {
     });
 }
 
+/**
+ * Функция `allocateSkill`.
+ * @param {any} s
+ * @returns {any}
+ */
 function allocateSkill(s) {
     if (State.user.freePoints <= 0) return showToast('Нет очков');
     if (!State.user.skills) State.user.skills = {};

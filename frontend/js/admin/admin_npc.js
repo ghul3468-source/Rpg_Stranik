@@ -1,3 +1,9 @@
+/**
+ * Функция `switchUsersSubTab`.
+ * @param {any} mode
+ * @param {any} el
+ * @returns {any}
+ */
 function switchUsersSubTab(mode, el) {
     document.querySelectorAll('#adm-tab-users .tabs .tab').forEach(t => t.classList.remove('active'));
     if (el) el.classList.add('active');
@@ -7,6 +13,10 @@ function switchUsersSubTab(mode, el) {
     if (nBox) nBox.style.display = (mode === 'npc') ? 'block' : 'none';
 }
 
+/**
+ * Функция `openRolesEditorFromNpc`.
+ * @returns {any}
+ */
 function openRolesEditorFromNpc() {
     admCurrentTab = 'edit';
     renderAdmin();
@@ -16,6 +26,10 @@ function openRolesEditorFromNpc() {
     }, 120);
 }
 
+/**
+ * Функция `renderNpcAndGenesAdminHtml`.
+ * @returns {any}
+ */
 function renderNpcAndGenesAdminHtml() {
     const genes = typeof COSMETIC_GENES !== 'undefined' ? COSMETIC_GENES : [];
     const names = typeof RANDOM_VOLUNTEER_NAMES !== 'undefined' ? RANDOM_VOLUNTEER_NAMES : [];
@@ -45,6 +59,11 @@ function renderNpcAndGenesAdminHtml() {
     '</div>';
 }
 
+/**
+ * Функция `loadGeneToEditor`.
+ * @param {any} id
+ * @returns {any}
+ */
 function loadGeneToEditor(id) {
     const g = (typeof COSMETIC_GENES !== 'undefined' ? COSMETIC_GENES : []).find(x => x.id === id);
     if (!g) return;
@@ -58,6 +77,10 @@ function loadGeneToEditor(id) {
     document.getElementById('ed-gn-gem').checked = !!g.gemGene;
 }
 
+/**
+ * Функция `admSaveGene`.
+ * @returns {any}
+ */
 function admSaveGene() {
     const id = (document.getElementById('ed-gn-id').value || '').trim();
     if (!id) return showToast('Укажи ID гена');
@@ -75,6 +98,10 @@ function admSaveGene() {
     admPost({ action: 'save_override', kind: 'genes', key: id, data });
 }
 
+/**
+ * Функция `admAddNpcName`.
+ * @returns {any}
+ */
 function admAddNpcName() {
     const name = (document.getElementById('ed-npc-name').value || '').trim();
     const gender = (document.getElementById('ed-npc-gender')?.value || 'm');
@@ -85,6 +112,11 @@ function admAddNpcName() {
     admPost({ action: 'save_override', kind: 'npc_names', key: 'name_' + name, data: entry });
 }
 
+/**
+ * Функция `admDelNpcName`.
+ * @param {any} name
+ * @returns {any}
+ */
 function admDelNpcName(name) {
     if (!confirm('Удалить имя «' + name + '» из пула?')) return;
     const idx = RANDOM_VOLUNTEER_NAMES.findIndex(x => (typeof x === 'string' ? x : x.name) === name);
@@ -93,6 +125,10 @@ function admDelNpcName(name) {
 }
 
 
+/**
+ * Функция `admAddNpcSurname`.
+ * @returns {any}
+ */
 function admAddNpcSurname() {
     const inp = document.getElementById('ed-npc-surname');
     const name = (inp ? inp.value : '').trim();
@@ -103,6 +139,11 @@ function admAddNpcSurname() {
     admPost({ action: 'save_override', kind: 'npc_surnames', key: 'surname_' + name, data: { name } });
 }
 
+/**
+ * Функция `admDelNpcSurname`.
+ * @param {any} name
+ * @returns {any}
+ */
 function admDelNpcSurname(name) {
     if (!confirm('Удалить фамилию «' + name + '» из пула?')) return;
     if (typeof RANDOM_VOLUNTEER_SURNAMES !== 'undefined') {

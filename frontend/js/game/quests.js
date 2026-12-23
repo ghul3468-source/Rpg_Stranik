@@ -1,8 +1,16 @@
+/**
+ * Функция `getAllQuestDefs`.
+ * @returns {any}
+ */
 function getAllQuestDefs() {
     const timed = (State.quests || []).filter(q => (q.isDaily || q.isWeekly) && q.def).map(q => q.def);
     return [...QUESTS_DATA, ...timed];
 }
 
+/**
+ * Функция `checkTimedQuests`.
+ * @returns {any}
+ */
 function checkTimedQuests() {
     const now = Date.now();
     let changed = false;
@@ -47,6 +55,11 @@ function checkTimedQuests() {
     if (changed) saveState();
 }
 
+/**
+ * Функция `getQuestRank`.
+ * @param {any} qd
+ * @returns {any}
+ */
 function getQuestRank(qd) {
     if (qd && qd.rank && HUNTER_RANKS.includes(qd.rank.toUpperCase())) return qd.rank.toUpperCase();
     const lvl = (qd && qd.minLevel) || 1;
@@ -56,6 +69,10 @@ function getQuestRank(qd) {
     return 'F';
 }
 
+/**
+ * Функция `syncQuestsWithLevel`.
+ * @returns {any}
+ */
 function syncQuestsWithLevel() {
     ensureRankState();
     checkTimedQuests();
@@ -68,6 +85,13 @@ function syncQuestsWithLevel() {
     });
 }
 
+/**
+ * Функция `updateQuestProgress`.
+ * @param {any} type
+ * @param {any} targetId
+ * @param {any} amount
+ * @returns {any}
+ */
 function updateQuestProgress(type, targetId, amount) {
     amount = amount || 1;
     let changed = false;
@@ -85,6 +109,11 @@ function updateQuestProgress(type, targetId, amount) {
     if (changed) saveState();
 }
 
+/**
+ * Функция `formatMs`.
+ * @param {any} ms
+ * @returns {any}
+ */
 function formatMs(ms) {
     const sec = Math.max(0, Math.floor(ms / 1000));
     const d = Math.floor(sec / 86400);
@@ -110,6 +139,12 @@ setInterval(() => {
 
 let questsMainTab = 'guild';
 
+/**
+ * Функция `switchQuestsMainTab`.
+ * @param {any} tab
+ * @param {any} el
+ * @returns {any}
+ */
 function switchQuestsMainTab(tab, el) {
     questsMainTab = tab === 'npc' ? 'npc' : 'guild';
     document.querySelectorAll('#quests-main-tabs .tab').forEach(t => t.classList.remove('active'));
@@ -121,6 +156,10 @@ function switchQuestsMainTab(tab, el) {
     renderQuests();
 }
 
+/**
+ * Функция `renderNpcQuestsTab`.
+ * @returns {any}
+ */
 function renderNpcQuestsTab() {
     const list = document.getElementById('quests-list');
     if (!list) return;
@@ -192,6 +231,10 @@ function renderNpcQuestsTab() {
         : '<div class="craft-card"><p class="hint-text">Пока нет доступных поручений от NPC в локациях.</p></div>';
 }
 
+/**
+ * Функция `renderQuests`.
+ * @returns {any}
+ */
 function renderQuests() {
     const tGuild = document.getElementById('qtab-guild');
     const tNpc = document.getElementById('qtab-npc');
@@ -266,11 +309,21 @@ function renderQuests() {
     document.getElementById('quest-done-count').textContent = done;
 }
 
+/**
+ * Функция `startQuest`.
+ * @param {any} id
+ * @returns {any}
+ */
 function startQuest(id) {
     const q = State.quests.find(x => x.id === id);
     if (q) { q.status = 'active'; saveState(); renderQuests(); }
 }
 
+/**
+ * Функция `deliverQuest`.
+ * @param {any} id
+ * @returns {any}
+ */
 function deliverQuest(id) {
     const q = State.quests.find(x => x.id === id);
     const data = getAllQuestDefs().find(d => d.id === id);
@@ -282,6 +335,11 @@ function deliverQuest(id) {
     saveState(); renderQuests(); showToast('Сдано! Заберите награду');
 }
 
+/**
+ * Функция `claimReward`.
+ * @param {any} id
+ * @returns {any}
+ */
 function claimReward(id) {
     const q = State.quests.find(x => x.id === id);
     const data = getAllQuestDefs().find(d => d.id === id);

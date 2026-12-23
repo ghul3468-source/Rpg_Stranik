@@ -1,3 +1,8 @@
+/**
+ * Функция `isEnchanterCatalyst`.
+ * @param {any} it
+ * @returns {any}
+ */
 function isEnchanterCatalyst(it) {
     if (!it) return false;
     const tag = (it.tag || '').toUpperCase();
@@ -8,6 +13,11 @@ function isEnchanterCatalyst(it) {
            name.includes('руда') || name.includes('кристалл') || name.includes('сплав');
 }
 
+/**
+ * Функция `isEnchanterTargetGear`.
+ * @param {any} it
+ * @returns {any}
+ */
 function isEnchanterTargetGear(it) {
     if (!it) return false;
     if (typeof ReforgeLogic !== 'undefined' && typeof ReforgeLogic.isEquippableItem === 'function') {
@@ -17,6 +27,10 @@ function isEnchanterTargetGear(it) {
     return ['ШЛЕМ', 'БРОНЯ', 'НАГРУДНИК', 'ШТАНЫ', 'ОБУВЬ', 'БОТИНКИ', 'ОРУЖ', 'ЩИТ', 'ИНСТР', 'АРТЕФАКТ'].includes(tag);
 }
 
+/**
+ * Функция `startHomeEnchantment`.
+ * @returns {any}
+ */
 function startHomeEnchantment() {
     const lvl = typeof getHomeEnchanterLevel === 'function' ? getHomeEnchanterLevel() : 0;
     if (lvl <= 0) return showToast('Сначала постройте Домашнюю чаровальню у Зодчего');
@@ -49,6 +63,10 @@ function startHomeEnchantment() {
     showToast('Предметы помещены в чаровальню!');
 }
 
+/**
+ * Функция `claimHomeEnchantment`.
+ * @returns {any}
+ */
 function claimHomeEnchantment() {
     const slot = State.user.homeEnchant;
     if (!slot || !slot.gearId) return;
@@ -82,6 +100,10 @@ function claimHomeEnchantment() {
     showToast('Забрано из чаровальни: ' + gearName + ' [' + modName + ']!');
 }
 
+/**
+ * Функция `renderHomeEnchanterCardHtml`.
+ * @returns {any}
+ */
 function renderHomeEnchanterCardHtml() {
     const lvl = typeof getHomeEnchanterLevel === 'function' ? getHomeEnchanterLevel() : 0;
     if (lvl <= 0) return '';

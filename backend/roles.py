@@ -1,11 +1,30 @@
 ROLE_WEIGHTS = {
-    "player": 0,
-    "support": 10,
-    "designer": 20,
-    "economist": 30,
+    "staff": 100,
     "mod": 50,
-    "staff": 100
+    "economist": 30,
+    "designer": 20,
+    "granter": 15,
+    "support": 10,
+    "player": 0,
 }
+
+# Разрешения по вкладкам админки («Мой профиль», «Почта», «Квесты», «Редактор», «ID», «Люди»)
+# и отдельное право `self_grant_items` (выдача предметов только самому себе).
+ROLE_PERMISSIONS = {
+    "staff": {"profile", "self_grant_items", "mail", "quests", "editor", "id", "people", "staff_chat"},
+    "mod": {"mail", "quests", "people", "staff_chat"},
+    "economist": {"mail", "editor", "id", "people", "staff_chat"},
+    "designer": {"people", "staff_chat"},
+    "granter": {"profile", "self_grant_items", "people", "staff_chat"},
+    "support": {"mail", "quests", "people", "staff_chat"},
+    "player": set(),
+}
+
+
+def has_permission(user_or_role, perm: str) -> bool:
+    raw = user_or_role["role"] if isinstance(user_or_role, dict) or hasattr(user_or_role, "keys") else str(user_or_role or "")
+    roles = parse_roles(raw) if "parse_roles" in globals() else [r.strip() for r in str(raw).split(",") if r.strip()]
+    return any(perm in ROLE_PERMISSIONS.get(r, set()) for r in roles)
 
 def parse_roles(role_str):
     if not role_str:
@@ -57,3 +76,5 @@ def role_required(allowed_roles):
             return f(*args, **kwargs)
         return decorated
     return decorator
+
+ADMIN_ROLES = ["staff", "mod", "economist", "designer", "granter", "support"]

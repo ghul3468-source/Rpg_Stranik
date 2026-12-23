@@ -1,5 +1,11 @@
 let admLabMainTab = 'mutagens';
 
+/**
+ * Функция `switchAdmLabMainTab`.
+ * @param {any} tab
+ * @param {any} el
+ * @returns {any}
+ */
 function switchAdmLabMainTab(tab, el) {
     admLabMainTab = tab;
     document.querySelectorAll('#adm-lab-maintabs .task-btn').forEach(b => b.classList.remove('active'));
@@ -10,6 +16,10 @@ function switchAdmLabMainTab(tab, el) {
     });
 }
 
+/**
+ * Функция `renderLabEditorTabHtml`.
+ * @returns {any}
+ */
 function renderLabEditorTabHtml() {
     const muts = typeof MUTAGEN_RECIPES !== 'undefined' ? MUTAGEN_RECIPES : [];
     const genes = typeof COSMETIC_GENES !== 'undefined' ? COSMETIC_GENES : [];
@@ -178,6 +188,10 @@ function renderLabEditorTabHtml() {
     return mainNav + mutagensBox + rolesAndNpcBox + breedBox;
 }
 
+/**
+ * Функция `admSaveNicheConfig`.
+ * @returns {any}
+ */
 function admSaveNicheConfig() {
     const cfg = typeof NICHE_BREED_CONFIG !== 'undefined' ? NICHE_BREED_CONFIG : {};
     const vMinA = document.getElementById('ed-niche-minage')?.value.trim();
@@ -203,6 +217,11 @@ function admSaveNicheConfig() {
     admPost({ action: 'save_override', kind: 'niche_cfg', key: 'main', data: patch });
 }
 
+/**
+ * Функция `loadLabDiseaseToEditor`.
+ * @param {any} disId
+ * @returns {any}
+ */
 function loadLabDiseaseToEditor(disId) {
     const list = typeof DISEASES_POOL !== 'undefined' ? DISEASES_POOL : [];
     const d = list.find(x => x.id === disId);
@@ -213,6 +232,10 @@ function loadLabDiseaseToEditor(disId) {
     document.getElementById('ed-dis-cure').value = d.cureItemId || '';
 }
 
+/**
+ * Функция `admSaveLabDisease`.
+ * @returns {any}
+ */
 function admSaveLabDisease() {
     const id = (document.getElementById('ed-dis-id')?.value || '').trim();
     if (!id) return showToast('Введите ID болезни');
@@ -230,6 +253,11 @@ function admSaveLabDisease() {
     admPost({ action: 'save_override', kind: 'lab_diseases', key: id, data });
 }
 
+/**
+ * Функция `loadMutagenToEditor`.
+ * @param {any} id
+ * @returns {any}
+ */
 function loadMutagenToEditor(id) {
     const m = (typeof MUTAGEN_RECIPES !== 'undefined' ? MUTAGEN_RECIPES : []).find(x => x.id === id);
     if (!m) return;
@@ -243,6 +271,10 @@ function loadMutagenToEditor(id) {
     if (entries[1]) { document.getElementById('ed-mt-c2').value = entries[1][0]; document.getElementById('ed-mt-q2').value = entries[1][1]; }
 }
 
+/**
+ * Функция `admSaveMutagen`.
+ * @returns {any}
+ */
 function admSaveMutagen() {
     const id = (document.getElementById('ed-mt-id').value || '').trim();
     if (!id) return showToast('Укажи ID сыворотки');
@@ -261,6 +293,11 @@ function admSaveMutagen() {
     admPost({ action: 'save_override', kind: 'mutagens', key: id, data: { id, name, serumId, formTitle, formTag, cost, energy: 6, xp: 25, rp: 15, loreResult } });
 }
 
+/**
+ * Функция `loadGeneTypeToEditor`.
+ * @param {any} tId
+ * @returns {any}
+ */
 function loadGeneTypeToEditor(tId) {
     const list = typeof GENE_TYPES_POOL !== 'undefined' ? GENE_TYPES_POOL : [];
     const t = list.find(x => x.id === tId);
@@ -270,6 +307,10 @@ function loadGeneTypeToEditor(tId) {
     document.getElementById('ed-gt-eff').value = t.effect || 'drop_mult';
 }
 
+/**
+ * Функция `admSaveGeneType`.
+ * @returns {any}
+ */
 function admSaveGeneType() {
     const id = (document.getElementById('ed-gt-id')?.value || '').trim();
     if (!id) return showToast('Введите ID типа гена');
@@ -287,6 +328,11 @@ function admSaveGeneType() {
     admPost({ action: 'save_override', kind: 'gene_types', key: id, data });
 }
 
+/**
+ * Функция `loadGeneLocusToEditor`.
+ * @param {any} gId
+ * @returns {any}
+ */
 function loadGeneLocusToEditor(gId) {
     const list = typeof GENE_LOCI_POOL !== 'undefined' ? GENE_LOCI_POOL : [];
     const g = list.find(x => x.id === gId);
@@ -300,6 +346,10 @@ function loadGeneLocusToEditor(gId) {
     if (document.getElementById('ed-gl-mult')) document.getElementById('ed-gl-mult').value = g.rankStepMult || 1.35;
 }
 
+/**
+ * Функция `admSaveGeneLocus`.
+ * @returns {any}
+ */
 function admSaveGeneLocus() {
     const id = (document.getElementById('ed-gl-id')?.value || '').trim();
     if (!id) return showToast('Введите ID гена');
@@ -322,6 +372,10 @@ function admSaveGeneLocus() {
     admPost({ action: 'save_override', kind: 'gene_loci', key: id, data });
 }
 
+/**
+ * Функция `admDelGeneLocus`.
+ * @returns {any}
+ */
 function admDelGeneLocus() {
     const id = (document.getElementById('ed-gl-id')?.value || '').trim();
     if (!id) return showToast('Укажите ID гена для удаления');

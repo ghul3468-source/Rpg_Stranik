@@ -21,3 +21,4 @@ window.WorldLogic = {
         return { planted: true, isReady, leftSec, pct };
     }
 };
+

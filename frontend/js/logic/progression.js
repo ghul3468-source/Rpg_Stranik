@@ -26,3 +26,4 @@ window.ProgressionLogic = {
         return Math.min(100, Math.max(0, Math.round(((Number(current) || 0) / need) * 100)));
     }
 };
+

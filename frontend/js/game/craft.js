@@ -1,4 +1,9 @@
 
+/**
+ * Функция `getRecipeCraftDurationSec`.
+ * @param {any} r
+ * @returns {any}
+ */
 function getRecipeCraftDurationSec(r) {
     if (!r) return 5;
     if (Number(r.craftTime) > 0) return Number(r.craftTime);
@@ -9,6 +14,10 @@ function getRecipeCraftDurationSec(r) {
     return Math.max(3, Math.round((base + (r.energy || 1) * 2) * mult));
 }
 
+/**
+ * Функция `checkActiveCraftCompletion`.
+ * @returns {any}
+ */
 function checkActiveCraftCompletion() {
     if (!State || !State.user || !State.user.activeCraft) return false;
     const ac = State.user.activeCraft;
@@ -36,6 +45,12 @@ function checkActiveCraftCompletion() {
     return true;
 }
 
+/**
+ * Функция `renderActiveCraftBanner`.
+ * @param {any} container
+ * @param {any} currentTab
+ * @returns {any}
+ */
 function renderActiveCraftBanner(container, currentTab) {
     if (!container || !State || !State.user) return;
     checkActiveCraftCompletion();
@@ -87,6 +102,11 @@ setInterval(() => {
     }
 }, 500);
 
+/**
+ * Функция `reforgeItemAction`.
+ * @param {any} itemId
+ * @returns {any}
+ */
 function reforgeItemAction(itemId) {
     const it = ITEMS[itemId];
     if (!it || typeof ReforgeLogic === 'undefined') return;
@@ -106,6 +126,10 @@ function reforgeItemAction(itemId) {
     showToast(mInfo ? ('Перековано! Новое качество: ' + mInfo.name) : 'Перековано: обычное качество');
 }
 
+/**
+ * Функция `renderReforgeTabHtml`.
+ * @returns {any}
+ */
 function renderReforgeTabHtml() {
     if (typeof ReforgeLogic === 'undefined') return '';
     const gearInBag = (State.inventory || [])
@@ -145,6 +169,11 @@ function renderReforgeTabHtml() {
     '</div>';
 }
 
+/**
+ * Функция `isHandCraftRecipe`.
+ * @param {any} r
+ * @returns {any}
+ */
 function isHandCraftRecipe(r) {
     if (!r) return false;
     if (r.handCraft === true) return true;
@@ -155,6 +184,10 @@ function isHandCraftRecipe(r) {
     return nm.includes('верёв') || nm.includes('верев') || nm.includes('факел') || nm.includes('ткань') || nm.includes('бинт');
 }
 
+/**
+ * Функция `hasWorkbenchAccess`.
+ * @returns {any}
+ */
 function hasWorkbenchAccess() {
     const curLocId = (State.user && State.user.currentLocId) || 'home_hut';
     if (curLocId === 'city_forge') return true;
@@ -164,12 +197,22 @@ function hasWorkbenchAccess() {
     return false;
 }
 
+/**
+ * Функция `isRecipeUnlocked`.
+ * @param {any} r
+ * @returns {any}
+ */
 function isRecipeUnlocked(r) {
     if (!r || !r.blueprintId) return true;
     const unlocked = Array.isArray(State.user.unlockedBlueprints) ? State.user.unlockedBlueprints : [];
     return unlocked.includes(r.blueprintId) || unlocked.includes(r.id);
 }
 
+/**
+ * Функция `learnRecipeBlueprint`.
+ * @param {any} recipeId
+ * @returns {any}
+ */
 function learnRecipeBlueprint(recipeId) {
     const r = RECIPES.find(x => x.id === recipeId);
     if (!r || !r.blueprintId) return;
@@ -189,6 +232,12 @@ function learnRecipeBlueprint(recipeId) {
     showToast('Изучен чертёж! Открыт крафт: ' + r.name);
 }
 
+/**
+ * Функция `switchCraftTab`.
+ * @param {any} tab
+ * @param {any} el
+ * @returns {any}
+ */
 function switchCraftTab(tab, el) {
     document.querySelectorAll('#screen-craft .tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('#screen-craft .tab-content').forEach(c => c.classList.remove('active'));
@@ -197,6 +246,11 @@ function switchCraftTab(tab, el) {
     renderCraftTab(tab);
 }
 
+/**
+ * Функция `renderCraftTab`.
+ * @param {any} tab
+ * @returns {any}
+ */
 function renderCraftTab(tab) {
     const c = document.getElementById('tab-' + tab);
     if (!c) return;
@@ -293,6 +347,11 @@ function renderCraftTab(tab) {
     }
 }
 
+/**
+ * Функция `doCraft`.
+ * @param {any} id
+ * @returns {any}
+ */
 function doCraft(id) {
     if (typeof isPlayerResting === 'function' && isPlayerResting()) return showToast('Вы отдыхаете у очага — сначала встаньте');
     const r = RECIPES.find(x => x.id === id);
